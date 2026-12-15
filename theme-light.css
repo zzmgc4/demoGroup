@@ -1,0 +1,208 @@
+/* ============================================================
+   浅色主题（html.theme-light）
+   通过覆盖深色主题的配色实现，深色仍为默认主题
+   ============================================================ */
+
+html.theme-light{
+  --t1:#16263c;--t2:#3d5372;--t3:#6a80a0;--line-soft:#eef3fb;--amber:#b26a00;
+}
+
+html.theme-light body{background:#eef4fc;color:#16263c}
+html.theme-light body::before{
+  background:
+    radial-gradient(900px 520px at 10% -10%,rgba(98,166,255,.22),transparent 62%),
+    radial-gradient(760px 500px at 94% -4%,rgba(163,140,255,.16),transparent 62%),
+    radial-gradient(820px 620px at 52% 112%,rgba(64,196,255,.12),transparent 62%);
+}
+
+/* ---------- topbar ---------- */
+html.theme-light .topbar{background:rgba(255,255,255,.88);border-bottom-color:#dce7f7;box-shadow:0 4px 18px rgba(31,70,130,.06)}
+html.theme-light .brand small{color:#6a80a0}
+html.theme-light .topnav{background:#eaf1fb;border-color:#dbe7f7}
+html.theme-light .topnav button{color:#5b7292}
+html.theme-light .topnav button:hover{color:#16263c}
+html.theme-light .topnav button.on{
+  background:linear-gradient(135deg,rgba(56,178,230,.18),rgba(71,118,255,.18));
+  color:#1268a8;box-shadow:inset 0 0 0 1px rgba(48,140,220,.32);
+}
+html.theme-light .env{color:#6a80a0}
+html.theme-light .xs-btn{background:#fff;border-color:#cfdff5;color:#5b7292}
+html.theme-light .xs-btn:hover{color:#16263c;border-color:#7fb6e8}
+
+/* ---------- 通用按钮 / 文本 ---------- */
+html.theme-light .btn{background:#fff;border-color:#cfdff5;color:#34496a}
+html.theme-light .btn:hover{border-color:#64aee6;color:#12395f}
+html.theme-light .btn.primary{color:#fff;background:linear-gradient(135deg,#33adde,#4776ff);border-color:transparent;box-shadow:0 8px 20px rgba(55,140,255,.28)}
+html.theme-light .muted{color:#5f7595}
+html.theme-light .badge{font-weight:500}
+html.theme-light .b-amber{color:#a96500;border-color:rgba(196,130,20,.35);background:rgba(255,183,77,.18)}
+html.theme-light .b-blue{color:#2f63c7;border-color:rgba(70,120,210,.3);background:rgba(90,140,255,.12)}
+html.theme-light .b-cyan{color:#0b7f9e;border-color:rgba(20,150,180,.3);background:rgba(45,190,215,.14)}
+html.theme-light .b-purple{color:#6b46c1;border-color:rgba(120,90,200,.3);background:rgba(150,120,230,.12)}
+html.theme-light .b-green{color:#1a7f4d;border-color:rgba(30,150,100,.3);background:rgba(60,200,140,.14)}
+html.theme-light .b-gray{color:#5b6f8d;border-color:rgba(90,120,160,.25);background:rgba(120,150,190,.1)}
+
+/* ---------- 方案总览 ---------- */
+html.theme-light .eyebrow{color:#4a7fb5}
+html.theme-light .hero-title span{background:linear-gradient(100deg,#0f7fd1,#3b5bdb 60%,#7c4dff);-webkit-background-clip:text;background-clip:text}
+html.theme-light .hero-sub{color:#4a5f7d}
+html.theme-light .hero-stats b{background:linear-gradient(135deg,#1a88d0,#4a62e0);-webkit-background-clip:text;background-clip:text}
+html.theme-light .hero-stats span{color:#6a80a0}
+html.theme-light .sec-head h2{color:#16263c}
+html.theme-light .sec-head h2 i{color:#1287c8}
+html.theme-light .sec-head p{color:#5f7595}
+html.theme-light .flow-step{
+  background:linear-gradient(165deg,#ffffff,#f2f7ff);border-color:#dfe9f8;
+  box-shadow:0 10px 26px rgba(31,70,130,.07);
+}
+html.theme-light .flow-step:hover{border-color:#8ecbf0;box-shadow:0 14px 32px rgba(31,100,170,.12)}
+html.theme-light .flow-step p{color:#5f7595}
+html.theme-light .flow-step h4{color:#1c2f49}
+html.theme-light .tagline{color:#2f74b5;border-color:rgba(47,116,181,.28);background:rgba(47,140,210,.06)}
+html.theme-light .end-card{background:#fff;border-color:#dfe9f8;box-shadow:0 10px 28px rgba(31,70,130,.06)}
+html.theme-light .end-card:hover{border-color:#8ecbf0;box-shadow:0 18px 40px rgba(31,100,170,.12)}
+html.theme-light .end-card .en{color:#8aa0bd}
+html.theme-light .end-card li{color:#4a5f7d}
+html.theme-light .end-card h3{color:#16263c}
+html.theme-light .end-icon.blue{background:rgba(91,140,255,.14);color:#3b6fe0}
+html.theme-light .end-icon.purple{background:rgba(150,120,230,.14);color:#7a52d6}
+html.theme-light .end-icon.amber{background:rgba(255,183,77,.2);color:#b57a10}
+html.theme-light .poc-note{background:#f7faff;border-color:#d6e4f6;color:#5f7595}
+html.theme-light .poc-note b{color:#28405f}
+
+/* ---------- 手机外壳 ---------- */
+html.theme-light .phone{
+  background:linear-gradient(165deg,#dbe6f6,#b9cbe2 45%,#dde8f6);
+  border-color:#c9d9ee;
+  box-shadow:0 30px 70px rgba(23,47,80,.22),0 0 0 5px rgba(230,238,250,.9),0 0 60px rgba(79,150,255,.12);
+}
+html.theme-light .phone-screen{background:#f6f9fe;border-color:#e4ecf7}
+html.theme-light .statusbar{color:#3c5473}
+html.theme-light .statusbar .sb-right i{background:#3c5473}
+html.theme-light .statusbar .batt{border-color:#3c5473}
+html.theme-light .statusbar .batt:after{background:#3c5473}
+html.theme-light .device-hint{color:#7a8fae}
+
+/* ---------- 手机内页 ---------- */
+html.theme-light .m-title{color:#10203a}
+html.theme-light .home-top .muted{color:#5f7595}
+html.theme-light .quick{background:#fff;border-color:#e2ebf7;box-shadow:0 4px 14px rgba(31,70,130,.05)}
+html.theme-light .quick:hover{border-color:#8ecbf0}
+html.theme-light .quick .qi{background:rgba(37,150,220,.12);color:#1287c8}
+html.theme-light .quick b{color:#1c2f49}
+html.theme-light .quick span{color:#6a80a0}
+html.theme-light .sec-hd h3{color:#22354f}
+html.theme-light .sec-hd h3 em{color:#1287c8}
+html.theme-light .link{color:#1873c0}
+html.theme-light .card{background:#fff;border-color:#e4ecf8;box-shadow:0 3px 12px rgba(31,70,130,.05)}
+html.theme-light .item{background:#fff;border-color:#e4ecf8;box-shadow:0 2px 8px rgba(31,70,130,.04)}
+html.theme-light .item:hover{background:#f7fbff;border-color:#9fd0f0}
+html.theme-light .item-title{color:#1c2f49}
+html.theme-light .item-sub{color:#6a80a0}
+html.theme-light .item-ft{color:#6a80a0}
+html.theme-light .progress{background:#e6eefb}
+html.theme-light .money{color:#b26a00}
+html.theme-light .flow-mini .fl{color:#7d90ad}
+html.theme-light .flow-mini .fl b{border-color:#c7d7ec;background:#fff;color:#5b7292}
+html.theme-light .flow-mini .fl.done b{border-color:#189fd6;background:rgba(24,159,214,.14);color:#1287c8}
+html.theme-light .flow-mini .fl.on b{border-color:#189fd6;background:#189fd6;color:#fff;box-shadow:0 0 10px rgba(24,159,214,.35)}
+html.theme-light .flow-mini .fl.done{color:#3d6d8e}
+html.theme-light .flow-mini .fl.on{color:#0d6f9e}
+html.theme-light .chips .chip{background:#fff;border-color:#d7e4f6;color:#5b7292}
+html.theme-light .chips .chip.on{background:rgba(37,150,220,.12);border-color:#63b9e8;color:#0d6f9e}
+html.theme-light .field>span{color:#4a5f7d}
+html.theme-light input,html.theme-light select,html.theme-light textarea{background:#fff;border-color:#d7e4f6;color:#16263c}
+html.theme-light input::placeholder,html.theme-light textarea::placeholder{color:#9aabc2}
+html.theme-light input:focus,html.theme-light select:focus,html.theme-light textarea:focus{border-color:#39a7dd;box-shadow:0 0 0 3px rgba(57,167,221,.12)}
+html.theme-light input[type=file]{color:#6a80a0}
+html.theme-light input[type=file]::file-selector-button{background:rgba(37,150,220,.1);border-color:#b8dcf5;color:#0d6f9e}
+html.theme-light .upload{border-color:#c9dcf2;color:#5b7292;background:#fbfdff}
+html.theme-light .upload:hover{border-color:#6fbfe8;color:#1268a8}
+html.theme-light .upload svg{color:#4a9fd8}
+html.theme-light .filepill{background:rgba(37,150,220,.1);border-color:#b8dcf5;color:#0d6f9e}
+html.theme-light .tl-item:before{background:#e2ebf7}
+html.theme-light .tl-dot{border-color:#c2d3e8;background:#fff}
+html.theme-light .tl-title{color:#34496a}
+html.theme-light .tl-desc{color:#6a80a0}
+html.theme-light .tl-item.done .tl-dot{border-color:#189fd6;background:#189fd6;box-shadow:0 0 8px rgba(24,159,214,.4)}
+html.theme-light .tl-item.cur .tl-dot{border-color:#189fd6;background:#fff;box-shadow:0 0 8px rgba(24,159,214,.4)}
+html.theme-light .tl-item.done .tl-title{color:#16263c}
+html.theme-light .tabs-mini{background:#eef4fc;border-color:#dbe7f7}
+html.theme-light .tabs-mini button{color:#5b7292}
+html.theme-light .tabs-mini button.on{background:rgba(37,150,220,.14);color:#0d6f9e}
+html.theme-light .tabbar{background:#fff;border-top-color:#e4ecf7}
+html.theme-light .tab{color:#8296b3}
+html.theme-light .tab.on{color:#1287c8}
+html.theme-light .empty{color:#8aa0bd}
+html.theme-light .profile{background:linear-gradient(160deg,#eaf3ff,#f8fbff);border-color:#dbe8f8}
+html.theme-light .profile-sub{color:#58718f}
+html.theme-light .menu-list{background:#fff;border-color:#e4ecf8}
+html.theme-light .menu-row{color:#34496a;border-bottom-color:#eef3fb}
+html.theme-light .menu-row:hover{background:#f5faff}
+html.theme-light .menu-row svg{color:#4a9fd8}
+html.theme-light .menu-row .arrow{color:#a7b6ca}
+html.theme-light .m-header .iconbtn{background:#fff;border-color:#d7e4f6;color:#4a6285}
+html.theme-light .m-header .iconbtn:hover{border-color:#7fb6e8}
+html.theme-light .m-header p{color:#6a80a0}
+html.theme-light .m-header .end-tag{color:#2f74b5;border-color:rgba(47,116,181,.28);background:#fff}
+html.theme-light .income-hero{background:linear-gradient(160deg,#eaf3ff,#f8fbff)}
+
+/* ---------- 弹窗 / toast ---------- */
+html.theme-light .modal{background:rgba(15,30,52,.42)}
+html.theme-light .modal-box{background:#fff;border-color:#dbe7f7;box-shadow:0 30px 80px rgba(23,47,80,.25)}
+html.theme-light .modal-hd{border-bottom-color:#e8effa}
+html.theme-light .modal-hd h3{color:#16263c}
+html.theme-light .modal-hd button{color:#8296b5}
+html.theme-light .modal-bd{color:#34496a}
+html.theme-light .modal-ft{border-top-color:#e8effa}
+html.theme-light .pay-m{background:#f7fbff;border-color:#dbe7f7;color:#34496a}
+html.theme-light .pay-m:hover{border-color:#7fb6e8}
+html.theme-light .pay-amt{color:#b26a00}
+html.theme-light .toast{background:#fff;border-color:#8ecbf0;color:#1c2f49;box-shadow:0 12px 30px rgba(23,47,80,.18)}
+html.theme-light .snap-modal{background:rgba(15,30,52,.45)}
+html.theme-light .snap-box{background:#fff;border-color:#dbe7f7}
+html.theme-light .snap-head{border-bottom-color:#e8effa}
+html.theme-light .snap-head span{color:#6a80a0}
+html.theme-light .snap-body{background:#eef4fb}
+html.theme-light .snap-foot{border-top-color:#e8effa}
+html.theme-light .snap-caption span:first-child{color:#22354f}
+html.theme-light .snap-caption{color:#6a80a0}
+
+/* ---------- 管理端 ---------- */
+html.theme-light .pc{background:#fff;border-color:#dbe7f7;box-shadow:0 30px 80px rgba(23,47,80,.18);}
+html.theme-light .pc-top{background:#f3f8ff;border-bottom-color:#e2ebf8;color:#6a80a0}
+html.theme-light .pc-top .url{background:#fff;border-color:#dbe7f7;color:#7a8fae}
+html.theme-light .pc-top .tag{color:#2f74b5;border-color:rgba(47,116,181,.3)}
+html.theme-light .pc-side{background:#f6f9ff;border-right-color:#e4ecf8}
+html.theme-light .pc-brand small{color:#7a8fae}
+html.theme-light .s-item{color:#5b7292}
+html.theme-light .s-item:hover{background:#eef5ff;color:#16263c}
+html.theme-light .s-item.on{background:rgba(37,150,220,.12);color:#0d6f9e;box-shadow:inset 2px 0 0 #189fd6}
+html.theme-light .s-item svg{color:#4a9fd8}
+html.theme-light .pc-foot{color:#8aa0bd;border-top-color:#e8effa}
+html.theme-light .pc-main{background:radial-gradient(900px 400px at 80% -20%,rgba(120,180,255,.18),transparent 60%),#f7faff}
+html.theme-light .pc-head h2{color:#10203a}
+html.theme-light .pc-head p{color:#6a80a0}
+html.theme-light .pc-user{color:#5b7292}
+html.theme-light .kpi{background:linear-gradient(165deg,#ffffff,#eef5ff);border-color:#e2ebf8;box-shadow:0 3px 12px rgba(31,70,130,.05)}
+html.theme-light .kpi span{color:#6a80a0}
+html.theme-light .kpi b{color:#10203a}
+html.theme-light .kpi small{color:#1a7f4d}
+html.theme-light .kpi small.down{color:#b45309}
+html.theme-light .panel{background:#fff;border-color:#e2ebf8;box-shadow:0 3px 12px rgba(31,70,130,.05)}
+html.theme-light .panel-hd h3{color:#22354f}
+html.theme-light .load-row .nm{color:#34496a}
+html.theme-light .load-row .val{color:#6a80a0}
+html.theme-light .bar span{color:#6a80a0}
+html.theme-light .bar em{color:#4a5f7d}
+html.theme-light .tbl th{background:#f6f9ff;color:#6a80a0;border-bottom-color:#e2ebf8}
+html.theme-light .tbl td{color:#34496a;border-bottom-color:#eef3fb}
+html.theme-light .tbl tr:hover td{background:#f6faff}
+html.theme-light .tbl .mono{color:#6a80a0}
+html.theme-light .tbl .op{color:#1873c0}
+html.theme-light .tbl .op.dim{color:#a7b6ca}
+
+/* 滚动条（浅色） */
+html.theme-light .m-body::-webkit-scrollbar-thumb{background:#c9d9ec}
+html.theme-light .snap-body::-webkit-scrollbar-thumb{background:#c9d9ec}
+html.theme-light ::selection{background:rgba(56,164,224,.25)}
