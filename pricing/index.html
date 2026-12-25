@@ -27,6 +27,25 @@ a{color:inherit;text-decoration:none}
 .btn.primary{background:linear-gradient(135deg,#22b29b,#0f7d6c);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(22,156,136,.24)}
 .btn.primary:hover{filter:brightness(1.05);color:#fff}
 .btn.sm{padding:5px 11px;font-size:11px;border-radius:8px}
+.btn.on{background:#14322d;border-color:#14322d;color:#fff}
+.btn.on:hover{color:#fff;border-color:#14322d}
+.editbar{display:none;background:#fffaf0;border:1px solid #f0dfbd;border-radius:13px;padding:10px 14px;margin:-4px 0 14px}
+.editbar.on{display:block}
+.eb-row{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap}
+.eb-title{font-size:12px;font-weight:700;color:#8a5a10;display:flex;align-items:center;gap:6px}
+.eb-title:before{content:"¥";width:20px;height:20px;border-radius:6px;background:#f2a93b;color:#3a2603;display:grid;place-items:center;font-size:11px;font-weight:800}
+.eb-field{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#5a4a2a;white-space:nowrap}
+.eb-field input{width:92px;border:1px solid #dfc691;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:600;font-family:ui-monospace,monospace;color:#3a2603;background:#fff;outline:none;text-align:right}
+.eb-field input:focus{border-color:#d99a2b;box-shadow:0 0 0 3px rgba(242,169,59,.18)}
+.eb-zhe{display:inline-block;background:#fff1d6;border:1px solid #edd3a2;color:#b57012;border-radius:6px;padding:1px 7px;font-size:10.5px;font-weight:600}
+.eb-hint{flex:1;min-width:200px;font-size:10px;color:#947c54;line-height:1.6}
+.eb-row .btn{margin-left:auto}
+.price-input{width:84px;border:1px solid #a9d8cd;border-radius:8px;padding:4px 7px;font-size:12.5px;font-weight:700;font-family:ui-monospace,monospace;color:#0f7d6c;text-align:right;background:#fff;outline:none}
+.price-input:focus{border-color:#169c88;box-shadow:0 0 0 3px rgba(22,156,136,.14)}
+.price-input.big{width:118px;font-size:16px;padding:5px 8px}
+.save-tip{font-size:9px;color:#c98316;margin-top:3px;display:block}
+.reset-mini{border:0;background:none;color:#c98316;font-size:9px;cursor:pointer;padding:0;margin-left:5px;text-decoration:underline;vertical-align:2px}
+.reset-mini:hover{color:#9a5f08}
 main{max-width:1260px;margin:0 auto;padding:16px 22px 70px}
 .intro{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #dbece6;border-radius:14px;padding:10px 14px;margin-bottom:12px;box-shadow:0 3px 12px rgba(20,70,60,.04)}
 .intro .rule{flex:1;min-width:260px;font-size:11px;color:#5a766e;line-height:1.7}
@@ -113,10 +132,11 @@ main{max-width:1260px;margin:0 auto;padding:16px 22px 70px}
 .end-hd span{font-size:10px;color:#7f9a92}
 .end-hd .sub{margin-left:auto;font-family:ui-monospace,monospace;font-size:10.5px;color:#0f7d6c;font-weight:600}
 .mods{padding:2px 8px 6px}
-.mod{display:flex;gap:10px;align-items:flex-start;padding:10px 8px;border-bottom:1px solid #eef6f2;border-radius:10px;transition:.12s;cursor:pointer}
+.mod{display:flex;gap:10px;align-items:flex-start;padding:10px 8px;border-bottom:1px solid #eef6f2;border-radius:10px;transition:.12s}
 .mod:last-child{border-bottom:0}
 .mod:hover{background:#f7fcfa}
-.mod input{margin-top:3px;width:15px;height:15px;accent-color:#169c88;flex:none;cursor:pointer}
+.mod .chk{margin-top:2px;flex:none}
+.mod .chk input{width:15px;height:15px;accent-color:#169c88;cursor:pointer}
 .mod.unsel{opacity:.46}
 .mod.unsel .mod-price b{color:#8ba69d}
 .mod-main{flex:1;min-width:0}
@@ -133,6 +153,13 @@ main{max-width:1260px;margin:0 auto;padding:16px 22px 70px}
 .mod-price{flex:none;text-align:right;min-width:66px}
 .mod-price b{display:block;font-size:13px;font-family:ui-monospace,monospace;color:#0f7d6c;line-height:1.3}
 .mod-price span{display:block;font-size:9.5px;color:#8ba69d;margin-top:2px}
+.mod-price .price-input{margin-left:auto}
+.ps-stats .price-input{width:100%;font-size:11px;padding:3px 5px;text-align:left;margin-top:1px}
+.ps-stats .pk-edit{display:flex;align-items:center;gap:3px;margin-top:1px}
+.ps-stats .pk-edit .price-input{flex:1;min-width:0;width:auto;margin-top:0;text-align:right}
+.ph-right .pk-edit{display:flex;align-items:center;gap:5px}
+.tag-edited{font-size:8.5px;line-height:1.5;color:#c98316;background:#fff3dd;border:1px solid #f1d7a6;border-radius:4px;padding:0 4px}
+.tline.disc.up b{color:#c0392b}
 .mods-foot{padding:9px 14px 11px;font-size:10px;color:#8ba69d;border-top:1px dashed #e2efea;line-height:1.6}
 
 /* 右侧汇总 */
@@ -188,13 +215,13 @@ main{max-width:1260px;margin:0 auto;padding:16px 22px 70px}
 }
 @media print{
   body{background:#fff}
-  .topbar,.intro,.picker,.sum-acts,.ps-side .go,.no-print{display:none!important}
+  .topbar,.intro,.picker,.editbar,.sum-acts,.ps-side .go,.no-print{display:none!important}
   main{padding:0;max-width:none}
   .layout{display:block}
   .summary{position:static;box-shadow:none;margin-top:14px;page-break-inside:avoid}
   .proj-sum,.proj-head,.analysis,.end-group{box-shadow:none;page-break-inside:avoid}
   .sum-lines{max-height:none;overflow:visible}
-  .chk input,.mod input{display:none}
+  .chk input,.mod input,.price-input{display:none!important}
 }
 </style>
 </head>
@@ -215,7 +242,7 @@ main{max-width:1260px;margin:0 auto;padding:16px 22px 70px}
 <main>
   <section class="intro">
     <div class="rule">
-      <b>计价规则：</b>参考单价 <code id="ruleUnit">¥1,000 / 人天</code>，模块价格 = 人天 × 单价（四舍五入到百元）；全选某个项目全部模块自动按 <b>整包 9 折</b>，只选部分模块按模块单价累加。
+      <b>计价规则：</b>参考单价 <code id="ruleUnit">¥1,000 / 人天</code>，模块价格 = 人天 × 单价（四舍五入到百元）；全选某个项目全部模块自动按 <b>整包 <span id="ruleDisc">9 折</span></b>，只选部分模块按模块单价累加。点右上「改价」可临时调整单价、折扣、模块价与整包价。
       <b>报价范围：</b>前端 POC 页面与交互演示（不含服务端接口、真实支付 / 短信 / 存储、部署运维与长期维护）；最终以商务确认为准。
     </div>
   </section>
@@ -225,8 +252,19 @@ main{max-width:1260px;margin:0 auto;padding:16px 22px 70px}
     <select id="projSelect" class="pk-select" aria-label="选择要分析的项目"></select>
     <div class="pk-hint" id="pkHint"></div>
     <div class="pk-acts">
+      <button class="btn sm" id="editBtn" title="开启改价模式">改价</button>
       <button class="btn sm" id="selAll">全选当前</button>
       <button class="btn sm" id="clearAll">清空当前</button>
+    </div>
+  </section>
+
+  <section class="editbar" id="editbar">
+    <div class="eb-row">
+      <span class="eb-title">改价</span>
+      <label class="eb-field">参考单价 ¥<input id="unitInput" type="number" min="0" step="50" value="1000" aria-label="参考单价（每人天）"> / 人天</label>
+      <label class="eb-field">整包折扣 <input id="discountInput" type="number" min="1" max="100" step="0.5" value="90" aria-label="整包折扣百分比"> % <span class="eb-zhe" id="discountHint">= 9 折</span></label>
+      <div class="eb-hint" id="editHint"></div>
+      <button class="btn sm" id="resetPrices" title="清除全部改价，恢复默认单价、折扣、模块价与整包价">恢复默认价</button>
     </div>
   </section>
 
@@ -241,315 +279,6 @@ main{max-width:1260px;margin:0 auto;padding:16px 22px 70px}
 <div class="toast" id="toast"></div>
 
 <script src="quotes.js"></script>
-<script>
-(function () {
-  const DATA = window.QUOTE_DATA;
-  const PROJECTS = DATA ? DATA.projects : [];
-  const RULES = DATA ? DATA.rules : {};
-  const state = new Set();
-  PROJECTS.forEach(p => p.modules.forEach(m => state.add(m.id)));
-  const $ = s => document.querySelector(s);
-  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const money = n => '¥' + Number(n).toLocaleString('zh-CN');
-  const trimDays = n => String(Math.round(n * 100) / 100);
-  let current = 'all';
-  let toastTimer;
-
-  function toast(msg) {
-    const t = $('#toast'); t.textContent = msg; t.classList.add('on');
-    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 1900);
-  }
-  function projectStats(p) {
-    const sel = p.modules.filter(m => state.has(m.id));
-    const days = Math.round(sel.reduce((s, m) => s + m.effortDays, 0) * 100) / 100;
-    const gross = sel.reduce((s, m) => s + m.price, 0);
-    const full = sel.length === p.modules.length;
-    const net = full ? p.quote.packagePrice : gross;
-    return { sel, days, gross, net, full, discount: gross - net };
-  }
-
-  /* ---------- 项目选择下拉 ---------- */
-  function initSelect() {
-    const sel = $('#projSelect');
-    sel.innerHTML = `<option value="all">全部项目（${PROJECTS.length} 个项目汇总分析）</option>` +
-      PROJECTS.map(p => `<option value="${esc(p.project.id)}">${esc(p.project.no)} ${esc(p.project.name)} · ${esc(p.project.subtitle)}</option>`).join('');
-    sel.value = current;
-  }
-  function updateHint() {
-    const el = $('#pkHint');
-    if (current === 'all') {
-      const tot = PROJECTS.reduce((a, p) => ({
-        mods: a.mods + p.modules.length, days: a.days + p.quote.effortDays,
-        gross: a.gross + p.quote.modulesPrice, pkg: a.pkg + p.quote.packagePrice
-      }), { mods: 0, days: 0, gross: 0, pkg: 0 });
-      el.innerHTML = `按项目查看汇总；选择下方任意项目可查看<strong>端分布、级别构成与模块明细</strong>。全部项目：<b>${tot.mods}</b> 模块 · <b>${trimDays(tot.days)}</b> 人天 · 整包参考价 <b>${money(tot.pkg)}</b>`;
-    } else {
-      const p = PROJECTS.find(x => x.project.id === current);
-      if (!p) return;
-      el.innerHTML = `当前项目：<b>${esc(p.project.name)}</b> · ${p.quote.moduleCount} 个模块 · ${trimDays(p.quote.effortDays)} 人天 · 模块合计 ${money(p.quote.modulesPrice)} · 整包 9 折 <b>${money(p.quote.packagePrice)}</b>`;
-    }
-    const selAll = $('#selAll'), clearAll = $('#clearAll');
-    if (selAll) selAll.textContent = current === 'all' ? '全选全部' : '全选本项目';
-    if (clearAll) clearAll.textContent = current === 'all' ? '清空全部' : '清空本项目';
-  }
-
-  /* ---------- 渲染左侧：全部项目汇总 ---------- */
-  function renderAll() {
-    $('#left').innerHTML = `
-      <div class="sec-title">项目汇总（按项目分析）<small>勾选项目可计入/不计入报价，点击卡片查看该项目模块分析</small></div>
-      ${PROJECTS.map((p, idx) => {
-        const q = p.quote;
-        return `<div class="proj-sum p${idx}" data-open="${esc(p.project.id)}">
-          <label class="chk no-open" title="选择 / 取消整个项目"><input type="checkbox" data-pid="${esc(p.project.id)}"></label>
-          <div class="no">${esc(p.project.no)}</div>
-          <div class="ps-main">
-            <h3>${esc(p.project.name)}<span>${esc(p.project.subtitle)}</span><small>${esc(p.project.englishName)}</small></h3>
-            <p>${esc(p.project.summary)}</p>
-            <div class="ends">${p.project.ends.map(e => `<span>${esc(e)}</span>`).join('')}</div>
-            <div class="ps-stats">
-              <div><span>模块数</span><b>${q.moduleCount} 个</b></div>
-              <div><span>评估人天</span><b>${trimDays(q.effortDays)}</b></div>
-              <div><span>模块合计</span><b>${money(q.modulesPrice)}</b></div>
-              <div><span>整包参考价（9 折）</span><b class="pk">${money(q.packagePrice)}</b></div>
-            </div>
-          </div>
-          <div class="ps-side">
-            <span class="cur">当前计入报价</span>
-            <div class="amt" data-cnet="${esc(p.project.id)}"></div>
-            <span class="meta" data-cmeta="${esc(p.project.id)}"></span>
-            <button class="go no-open" onclick="event.stopPropagation();document.getElementById('projSelect').value='${esc(p.project.id)}';document.getElementById('projSelect').dispatchEvent(new Event('change'))">查看分析 →</button>
-          </div>
-        </div>`;
-      }).join('')}`;
-  }
-
-  /* ---------- 渲染左侧：单项目分析 ---------- */
-  function renderProject(p) {
-    const q = p.quote;
-    const ends = p.project.ends.map(end => {
-      const ms = p.modules.filter(m => m.end === end);
-      return { end, n: ms.length, days: Math.round(ms.reduce((s, m) => s + m.effortDays, 0) * 100) / 100, price: ms.reduce((s, m) => s + m.price, 0) };
-    });
-    const maxEnd = Math.max(...ends.map(e => e.days), 1);
-    const lvNames = ['基础', '标准', '复杂'];
-    const lvs = lvNames.map(lv => {
-      const ms = p.modules.filter(m => m.level === lv);
-      return { lv, n: ms.length, days: Math.round(ms.reduce((s, m) => s + m.effortDays, 0) * 100) / 100, price: ms.reduce((s, m) => s + m.price, 0) };
-    });
-    const maxLv = Math.max(...lvs.map(e => e.days), 1);
-    const analysis = `<div class="analysis">
-      <div class="an-col">
-        <h4>按端分析（模块数 / 人天 / 金额）</h4>
-        ${ends.map((e, i) => `<div class="an-row ${i === 1 ? 'gold' : i === 2 ? 'ink' : ''}">
-          <span class="nm">${esc(e.end)}</span>
-          <div class="bar"><i style="width:${Math.round(e.days / maxEnd * 100)}%"></i></div>
-          <span class="val">${e.n} 模块 · ${trimDays(e.days)} 人天 · ${money(e.price)}</span>
-        </div>`).join('')}
-        <p class="an-note">模块合计 ${money(q.modulesPrice)}，全选本项目全部模块按整包 9 折为 ${money(q.packagePrice)}（优惠 ${money(q.modulesPrice - q.packagePrice)}）。</p>
-      </div>
-      <div class="an-col">
-        <h4>按复杂度分析（基础 ≤1 / 标准 ≤2 / 复杂 >2 人天）</h4>
-        ${lvs.map((e, i) => `<div class="an-row ${i === 1 ? 'gold' : i === 2 ? 'ink' : ''}">
-          <span class="nm">${e.lv}</span>
-          <div class="bar"><i style="width:${e.n ? Math.round(e.days / maxLv * 100) : 0}%"></i></div>
-          <span class="val">${e.n} 模块 · ${trimDays(e.days)} 人天 · ${money(e.price)}</span>
-        </div>`).join('')}
-        <p class="an-note">评估口径：按页面数量、交互复杂度与跨端联动程度估算人天；可单独勾选/取消模块，右侧实时重算。</p>
-      </div>
-    </div>`;
-
-    const groups = p.project.ends.map(end => {
-      const ms = p.modules.filter(m => m.end === end);
-      if (!ms.length) return '';
-      const subDays = Math.round(ms.reduce((s, m) => s + m.effortDays, 0) * 100) / 100;
-      const subPrice = ms.reduce((s, m) => s + m.price, 0);
-      return `<div class="end-group">
-        <div class="end-hd"><b>${esc(end)}</b><span>${ms.length} 个模块</span><span class="sub">${trimDays(subDays)} 人天 · ${money(subPrice)}</span></div>
-        <div class="mods">
-          ${ms.map(m => `<label class="mod" title="${esc(m.features.join('；'))}">
-            <input type="checkbox" data-mid="${esc(m.id)}">
-            <div class="mod-main">
-              <div class="mod-top"><code>${esc(m.id)}</code><b>${esc(m.name)}</b><span class="lv lv-${esc(m.level)}">${esc(m.level)}</span></div>
-              <div class="pages">${esc(m.pages.join(' / '))}</div>
-              <div class="feats">${esc(m.features.join('；'))}</div>
-            </div>
-            <div class="mod-price"><b>${money(m.price)}</b><span>${trimDays(m.effortDays)} 人天</span></div>
-          </label>`).join('')}
-        </div>
-        <div class="mods-foot">按端小计：${ms.length} 个模块 · ${trimDays(subDays)} 人天 · ${money(subPrice)}；勾选后计入右侧本项目报价。</div>
-      </div>`;
-    }).join('');
-
-    $('#left').innerHTML = `
-      <div class="proj-head">
-        <label class="chk" title="全选 / 取消本项目全部模块"><input type="checkbox" data-pid="${esc(p.project.id)}"></label>
-        <div class="no">${esc(p.project.no)}</div>
-        <div class="ph-main">
-          <h2>${esc(p.project.name)}<span>${esc(p.project.subtitle)}</span><small>${esc(p.project.englishName)}</small></h2>
-          <p>${esc(p.project.summary)}</p>
-          <div class="ends">${p.project.ends.map(e => `<span>${esc(e)}</span>`).join('')}<span>${q.moduleCount} 个模块</span><span>${trimDays(q.effortDays)} 人天</span></div>
-        </div>
-        <div class="ph-right"><b>${money(q.packagePrice)}</b><span>整包参考价（9 折）<br>模块合计 ${money(q.modulesPrice)}</span></div>
-      </div>
-      ${analysis}
-      ${groups}
-      <p class="an-note" style="text-align:center;margin-top:2px">切换项目请使用上方「项目选择」下拉；全部项目视图下可勾选整个项目。</p>`;
-  }
-
-  function renderLeft() {
-    if (current === 'all') renderAll();
-    else {
-      const p = PROJECTS.find(x => x.project.id === current);
-      if (p) renderProject(p); else renderAll();
-    }
-  }
-
-  /* ---------- 同步勾选与卡片金额 ---------- */
-  function syncChecks() {
-    document.querySelectorAll('input[data-mid]').forEach(cb => {
-      const on = state.has(cb.dataset.mid);
-      cb.checked = on;
-      const row = cb.closest('.mod'); if (row) row.classList.toggle('unsel', !on);
-    });
-    document.querySelectorAll('input[data-pid]').forEach(cb => {
-      const p = PROJECTS.find(x => x.project.id === cb.dataset.pid);
-      const n = p.modules.filter(m => state.has(m.id)).length;
-      cb.checked = n === p.modules.length;
-      cb.indeterminate = n > 0 && n < p.modules.length;
-    });
-    PROJECTS.forEach(p => {
-      const st = projectStats(p);
-      const netEl = document.querySelector(`[data-cnet="${p.project.id}"]`);
-      const metaEl = document.querySelector(`[data-cmeta="${p.project.id}"]`);
-      if (netEl) netEl.textContent = st.sel.length ? money(st.net) : '未计入';
-      if (metaEl) metaEl.textContent = st.sel.length
-        ? (st.full ? `整包 ${p.modules.length} 模块 · 9 折` : `已选 ${st.sel.length}/${p.modules.length} 模块 · 按模块计`)
-        : `未选（整包 ${money(p.quote.packagePrice)}）`;
-    });
-  }
-
-  /* ---------- 右侧汇总 ---------- */
-  function scopeProjects() {
-    return current === 'all' ? PROJECTS : PROJECTS.filter(p => p.project.id === current);
-  }
-  function renderSummary() {
-    const scopes = scopeProjects();
-    const rows = scopes.map(p => ({ p, st: projectStats(p) })).filter(x => x.st.sel.length);
-    const grand = {
-      modules: rows.reduce((s, x) => s + x.st.sel.length, 0),
-      scopeModules: scopes.reduce((s, p) => s + p.modules.length, 0),
-      days: Math.round(rows.reduce((s, x) => s + x.st.days, 0) * 100) / 100,
-      gross: rows.reduce((s, x) => s + x.st.gross, 0),
-      net: rows.reduce((s, x) => s + x.st.net, 0)
-    };
-    const disc = grand.gross - grand.net;
-    const scopeName = current === 'all' ? `全部项目 · ${rows.length}/${PROJECTS.length}` : (PROJECTS.find(p => p.project.id === current) || {}).project.name || '';
-    $('#summary').innerHTML = `
-      <div class="sm-head"><h3>报价汇总</h3><span class="scope-tag" title="${esc(scopeName)}">${esc(scopeName)}</span></div>
-      <div class="kpis">
-        <div><span>已选模块</span><b>${grand.modules}<small> / ${grand.scopeModules}</small></b></div>
-        <div><span>评估人天</span><b>${trimDays(grand.days)}</b></div>
-      </div>
-      <div class="sum-lines">
-        ${rows.length ? rows.map(({ p, st }) => `
-          <div class="sline">
-            <div class="nm"><b>${esc(p.project.no)} ${esc(p.project.name)}${st.full ? '<span class="tag-pk">整包 9 折</span>' : ''}</b><span>${st.sel.length}/${p.modules.length} 模块 · ${trimDays(st.days)} 人天</span></div>
-            <div class="amt">${money(st.net)}</div>
-          </div>`).join('') : `<div class="sum-empty">${current === 'all' ? '还没有勾选任何项目' : '当前项目还没有勾选模块'}</div>`}
-      </div>
-      <div class="sum-total">
-        <div class="tline"><span>模块合计</span><b>${money(grand.gross)}</b></div>
-        <div class="tline disc"><span>整包优惠（9 折）</span><b>-${money(disc)}</b></div>
-        <div class="tline grand"><span>报价合计</span><b>${money(grand.net)}</b></div>
-      </div>
-      <div class="sum-acts"><button class="btn primary" id="copyBtn">${current === 'all' ? '复制所选项目报价' : '复制本项目报价'}</button></div>
-      <p class="sum-note">${esc(RULES.scopeLabel || '')}<br>整包 9 折仅在全选某个项目全部模块时生效；报价为前端 POC 参考价，最终以商务确认为准。</p>`;
-    $('#copyBtn').addEventListener('click', copyQuote);
-  }
-
-  /* ---------- 复制报价 ---------- */
-  function buildQuoteText() {
-    const rows = scopeProjects().map(p => ({ p, st: projectStats(p) })).filter(x => x.st.sel.length);
-    const grand = {
-      modules: rows.reduce((s, x) => s + x.st.sel.length, 0),
-      days: Math.round(rows.reduce((s, x) => s + x.st.days, 0) * 100) / 100,
-      gross: rows.reduce((s, x) => s + x.st.gross, 0),
-      net: rows.reduce((s, x) => s + x.st.net, 0)
-    };
-    const L = [];
-    L.push(current === 'all' ? '【前端 POC 项目报价单 · 全部项目】' : `【前端 POC 项目报价单 · ${rows[0] ? rows[0].p.project.name + ' · ' + rows[0].p.project.subtitle : ''}】`);
-    L.push(`计价：参考单价 ${money(RULES.unitPrice)}/人天；全选项目全部模块按整包 9 折，部分模块按单价累加。`);
-    L.push(`范围：${RULES.scopeLabel || '前端 POC 页面与交互演示'}`);
-    L.push('');
-    rows.forEach(({ p, st }) => {
-      L.push(`- ${p.project.no} ${p.project.name} · ${p.project.subtitle}：${st.sel.length}/${p.modules.length} 模块，${trimDays(st.days)} 人天，${money(st.gross)}${st.full ? ` → 整包价 ${money(st.net)}` : '（按模块计）'}`);
-      if (!st.full) L.push(`  已选模块：${st.sel.map(m => m.id + ' ' + m.name).join('、')}`);
-    });
-    L.push('');
-    L.push(`模块合计：${money(grand.gross)}`);
-    L.push(`整包优惠：-${money(grand.gross - grand.net)}`);
-    L.push(`报价合计：${money(grand.net)}（${grand.modules} 个模块 / ${trimDays(grand.days)} 人天）`);
-    L.push('');
-    L.push('说明：以上为前端 POC 页面与交互演示报价，不含服务端接口、真实支付/短信/存储、部署运维与长期维护；最终以商务确认为准。');
-    return { text: L.join('\n'), empty: !rows.length };
-  }
-  async function copyQuote() {
-    const q = buildQuoteText();
-    if (q.empty) { toast(current === 'all' ? '请先勾选至少一个项目' : '请先勾选至少一个模块'); return; }
-    try {
-      await navigator.clipboard.writeText(q.text);
-      toast('已复制报价清单，可直接粘贴发送');
-    } catch (e) {
-      const ta = document.createElement('textarea');
-      ta.value = q.text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); toast('已复制报价清单，可直接粘贴发送'); }
-      catch (e2) { toast('复制失败，请手动选择复制'); }
-      ta.remove();
-    }
-    const b = $('#copyBtn'); if (b) { b.classList.add('shake'); setTimeout(() => b.classList.remove('shake'), 300); }
-  }
-
-  function refresh() { syncChecks(); renderSummary(); }
-  function setCurrent(pid) {
-    current = pid && PROJECTS.some(p => p.project.id === pid) ? pid : 'all';
-    const sel = $('#projSelect'); if (sel && sel.value !== current) sel.value = current;
-    renderLeft(); updateHint(); refresh();
-  }
-
-  /* ---------- 事件 ---------- */
-  $('#projSelect').addEventListener('change', e => setCurrent(e.target.value));
-  document.addEventListener('change', e => {
-    const t = e.target;
-    if (t.matches('input[data-mid]')) {
-      if (t.checked) state.add(t.dataset.mid); else state.delete(t.dataset.mid);
-      refresh();
-    } else if (t.matches('input[data-pid]')) {
-      const p = PROJECTS.find(x => x.project.id === t.dataset.pid);
-      if (!p) return;
-      if (t.checked) p.modules.forEach(m => state.add(m.id));
-      else p.modules.forEach(m => state.delete(m.id));
-      refresh();
-    }
-  });
-  $('#left').addEventListener('click', e => {
-    if (e.target.closest('.no-open')) return;
-    const card = e.target.closest('.proj-sum,.proj-head');
-    if (card && card.dataset.open) setCurrent(card.dataset.open);
-  });
-  $('#selAll').addEventListener('click', () => {
-    scopeProjects().forEach(p => p.modules.forEach(m => state.add(m.id)));
-    refresh();
-  });
-  $('#clearAll').addEventListener('click', () => {
-    scopeProjects().forEach(p => p.modules.forEach(m => state.delete(m.id)));
-    refresh();
-  });
-
-  if ($('#ruleUnit')) $('#ruleUnit').textContent = money(RULES.unitPrice || 1000) + ' / ' + (RULES.unit || '人天');
-  initSelect();
-  setCurrent('all');
-})();
-</script>
+<script src="quote-ui.js"></script>
 </body>
 </html>
