@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计师工作台 · 一期建设</title>
+<script>try{if(localStorage.getItem('dw-theme')==='light'){document.documentElement.classList.add('theme-light')}}catch(e){}</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="device.css">
+<link rel="stylesheet" href="theme-light.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">DW</span>
+    <div>
+      <b>设计师工作台</b>
+      <small>一期建设 · 三端协同</small>
+    </div>
+  </div>
+  <nav class="topnav" id="topnav">
+    <button data-end="overview" class="on">方案总览</button>
+    <button data-end="client">客户端 H5</button>
+    <button data-end="designer">设计师端 H5</button>
+    <button data-end="admin">管理端 PC</button>
+  </nav>
+  <button class="btn xs-btn theme-toggle" id="themeBtn" onclick="toggleTheme()" title="切换深色 / 浅色主题">浅色</button>
+  <div class="env">
+    <span class="dot"></span>v1.0.0
+    <button class="btn xs-btn" id="snapBtn" onclick="snapCurrent()" title="将当前页面导出为 PNG 图片">截图</button>
+    <button class="btn xs-btn" onclick="location.reload()">重置</button>
+  </div>
+</header>
+
+<main>
+  <section id="page-overview" class="page active"></section>
+  <section id="page-client" class="page"></section>
+  <section id="page-designer" class="page"></section>
+  <section id="page-admin" class="page"></section>
+</main>
+
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal"><div class="modal-box" id="modalBox"></div></div>
+
+<div id="snap" class="snap-modal">
+  <div class="snap-box">
+    <div class="snap-head">
+      <b>页面截图</b>
+      <span id="snapMeta"></span>
+      <button onclick="closeSnap()" title="关闭">✕</button>
+    </div>
+    <div class="snap-body"><img id="snapImg" alt="页面截图"></div>
+    <div class="snap-foot">
+      <button class="btn" onclick="copySnap()">复制图片</button>
+      <button class="btn primary" onclick="downloadSnap()">下载 PNG</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="mobile.js"></script>
+<script src="designer.js"></script>
+<script src="admin.js"></script>
+<script src="vendor/html-to-image.js"></script>
+<script src="screenshot.js"></script>
+<script src="theme.js"></script>
+<script>
+  // 支持 ?end=client|designer|admin&view=...&menu=... 直接进入指定页面
+  const q = new URLSearchParams(location.search);
+  const end = q.get('end') || 'overview';
+  if (end === 'client' && q.get('view')) {
+    UI.client.view = q.get('view');
+    if (['home', 'orders', 'messages', 'me'].includes(q.get('view'))) UI.client.tab = q.get('view');
+  }
+  if (end === 'designer' && q.get('view')) UI.designer.view = q.get('view');
+  if (end === 'admin' && q.get('menu')) UI.admin.menu = q.get('menu');
+  if (q.get('id')) { UI.client.orderId = q.get('id'); UI.designer.taskId = q.get('id'); }
+  goEnd(end);
+</script>
+</body>
+</html>

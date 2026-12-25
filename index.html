@@ -3,81 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>设计师工作台 · 一期建设</title>
-<script>try{if(localStorage.getItem('dw-theme')==='light'){document.documentElement.classList.add('theme-light')}}catch(e){}</script>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="device.css">
-<link rel="stylesheet" href="theme-light.css">
+<title>前端 POC 演示库</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:#f2f6f3;color:#16271f;-webkit-font-smoothing:antialiased;min-height:100vh;
+  background-image:radial-gradient(760px 420px at 8% -10%,rgba(20,150,100,.12),transparent 62%),radial-gradient(680px 400px at 96% -6%,rgba(245,150,60,.12),transparent 62%);
+}
+.wrap{max-width:1020px;margin:0 auto;padding:54px 22px 70px}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#0e8a5f;font-weight:700;margin:0 0 12px}
+h1{font-size:34px;margin:0;letter-spacing:.5px;font-weight:800}
+.sub{color:#4b6156;font-size:14px;line-height:1.8;margin:12px 0 0;max-width:640px}
+.meta{display:flex;gap:20px;margin-top:22px;flex-wrap:wrap;color:#7d9186;font-size:11.5px}
+.meta b{color:#16271f;font-weight:600}
+.sec-head{display:flex;align-items:center;gap:9px;margin:40px 0 14px;font-size:16px;font-weight:700}
+.sec-head:before{content:"";width:4px;height:17px;border-radius:2px;background:linear-gradient(180deg,#19a574,#0b6e4b)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{
+  display:flex;flex-direction:column;padding:20px;border-radius:18px;background:#fff;border:1px solid #e1eae2;
+  box-shadow:0 4px 16px rgba(22,61,42,.05);text-decoration:none;color:inherit;transition:.18s;position:relative;overflow:hidden;
+}
+.card.live:hover{transform:translateY(-3px);border-color:#0e8a5f;box-shadow:0 16px 36px rgba(22,61,42,.12)}
+.card.soon{opacity:.72}
+.card-top{display:flex;align-items:flex-start;gap:11px}
+.num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(140deg,#19a574,#0b6e4b);flex:none}
+.card:nth-child(2) .num{background:linear-gradient(140deg,#f3a04a,#d9731a)}
+.card:nth-child(3) .num{background:linear-gradient(140deg,#6a8df0,#3d63cf)}
+.card:nth-child(4) .num{background:linear-gradient(140deg,#a486e8,#6f4fc9)}
+.card:nth-child(5) .num{background:linear-gradient(140deg,#ef8a8a,#d35454)}
+.card:nth-child(6) .num{background:linear-gradient(140deg,#5bb8c9,#2f8fa3)}
+.card:nth-child(7) .num{background:linear-gradient(140deg,#ffb454,#e07b1f)}
+.card h2{font-size:16px;margin:0}
+.card .en{font-size:9.5px;letter-spacing:1.8px;color:#7d9186;margin-top:4px}
+.card p{font-size:12px;color:#4b6156;line-height:1.75;margin:12px 0 14px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tags span{font-size:10px;color:#0e8a5f;background:#e6f5ee;border:1px solid #b9dfcd;padding:2px 8px;border-radius:999px}
+.card.b2 .tags span{color:#b26a00;background:#fff1e3;border-color:#f2d2ab}
+.card-foot{display:flex;align-items:center;justify-content:space-between;font-size:11px}
+.card.live .go{color:#0e8a5f;font-weight:600}
+.card.soon .go{color:#7d9186}
+.status-done{font-size:10px;color:#178a5a;background:#e5f6ee;border:1px solid #b9dfcd;padding:2px 8px;border-radius:999px}
+.status-soon{font-size:10px;color:#7d9186;background:#eef2ef;border:1px solid #d6dfd9;padding:2px 8px;border-radius:999px}
+.note{margin-top:32px;font-size:11px;color:#7d9186;line-height:1.8;border-top:1px dashed #cfdcd2;padding-top:16px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:26px}.wrap{padding-top:34px}}
+</style>
 </head>
 <body>
+<div class="wrap">
+  <p class="eyebrow">FRONT-END POC DEMO LIBRARY</p>
+  <h1>前端 POC 演示库</h1>
+  <p class="sub">面向中小商家的业务系统原型集合。每个项目均为纯前端页面，打开即可点击体验完整主流程，支持浅色/深色主题与一键截图。</p>
+  <div class="meta"><span><b>2</b> 个已上线 demo</span><span><b>4</b> 个规划中</span><span>纯前端 · 本地数据 · 静态可部署</span></div>
 
-<header class="topbar">
-  <div class="brand">
-    <span class="logo">DW</span>
-    <div>
-      <b>设计师工作台</b>
-      <small>一期建设 · 三端协同</small>
+  <div class="sec-head">已上线</div>
+  <div class="grid">
+    <a class="card live" href="designer-workbench/index.html">
+      <div class="card-top"><span class="num">01</span><div><h2>设计师工作台 · 一期建设</h2><div class="en">DESIGNER WORKBENCH</div></div></div>
+      <p>设计师接单与交付平台：客户发布需求、平台派单、设计师接单交付、验收结算、数据看板。三端协同，六步闭环。</p>
+      <div class="tags"><span>客户端 H5</span><span>设计师端 H5</span><span>管理端 PC</span><span>三端协同</span></div>
+      <div class="card-foot"><span class="status-done">已上线</span><span class="go">打开演示 →</span></div>
+    </a>
+    <a class="card live b2" href="b2b-ordering/index.html">
+      <div class="card-top"><span class="num">02</span><div><h2>货满仓 · 经销商订货与进销存</h2><div class="en">B2B ORDERING &amp; INVENTORY</div></div></div>
+      <p>下游门店看等级价自助下单，后台管订单审核、发货出库、库存预警与账期对账，订单、库存、账目在同一链路联动。</p>
+      <div class="tags"><span>客户端订货 H5</span><span>管理端 PC</span><span>等级价</span><span>库存联动</span><span>对账回款</span></div>
+      <div class="card-foot"><span class="status-done">已上线</span><span class="go">打开演示 →</span></div>
+    </a>
+  </div>
+
+  <div class="sec-head">规划中</div>
+  <div class="grid">
+    <div class="card soon">
+      <div class="card-top"><span class="num">03</span><div><h2>家政 / 维修上门派单平台</h2><div class="en">HOME SERVICE DISPATCH</div></div></div>
+      <p>用户下单 → 平台派单/师傅抢单 → 上门签到 → 验收 → 结算评价，本地生活服务标准流程。</p>
+      <div class="tags"><span>用户 H5</span><span>师傅端 H5</span><span>管理端 PC</span></div>
+      <div class="card-foot"><span class="status-soon">规划中</span><span class="go">敬请期待</span></div>
+    </div>
+    <div class="card soon">
+      <div class="card-top"><span class="num">04</span><div><h2>美业门店预约 + 会员储值</h2><div class="en">BOOKING &amp; MEMBERSHIP</div></div></div>
+      <p>在线预约、到店排号、开单收银、会员卡与次卡核销、员工排班与经营报表。</p>
+      <div class="tags"><span>用户 H5</span><span>门店工作台 PC</span></div>
+      <div class="card-foot"><span class="status-soon">规划中</span><span class="go">敬请期待</span></div>
+    </div>
+    <div class="card soon">
+      <div class="card-top"><span class="num">05</span><div><h2>餐饮扫码点餐 + 后厨 + 商家后台</h2><div class="en">SCAN TO ORDER &amp; KDS</div></div></div>
+      <p>扫码选桌点餐、后厨制作出餐、加菜结账、菜品与时段经营分析。</p>
+      <div class="tags"><span>顾客 H5</span><span>后厨 KDS</span><span>商家 PC</span></div>
+      <div class="card-foot"><span class="status-soon">规划中</span><span class="go">敬请期待</span></div>
+    </div>
+    <div class="card soon">
+      <div class="card-top"><span class="num">06</span><div><h2>教培机构教务系统</h2><div class="en">TRAINING CAMPUS OS</div></div></div>
+      <p>线索与试听、报名缴费、排课、签到消课、续费提醒、教师课消与业绩报表。</p>
+      <div class="tags"><span>学员/家长 H5</span><span>教师 H5</span><span>教务 PC</span></div>
+      <div class="card-foot"><span class="status-soon">规划中</span><span class="go">敬请期待</span></div>
     </div>
   </div>
-  <nav class="topnav" id="topnav">
-    <button data-end="overview" class="on">方案总览</button>
-    <button data-end="client">客户端 H5</button>
-    <button data-end="designer">设计师端 H5</button>
-    <button data-end="admin">管理端 PC</button>
-  </nav>
-  <button class="btn xs-btn theme-toggle" id="themeBtn" onclick="toggleTheme()" title="切换深色 / 浅色主题">浅色</button>
-  <div class="env">
-    <span class="dot"></span>v1.0.0
-    <button class="btn xs-btn" id="snapBtn" onclick="snapCurrent()" title="将当前页面导出为 PNG 图片">截图</button>
-    <button class="btn xs-btn" onclick="location.reload()">重置</button>
-  </div>
-</header>
 
-<main>
-  <section id="page-overview" class="page active"></section>
-  <section id="page-client" class="page"></section>
-  <section id="page-designer" class="page"></section>
-  <section id="page-admin" class="page"></section>
-</main>
-
-<div id="toast" class="toast"></div>
-<div id="modal" class="modal"><div class="modal-box" id="modalBox"></div></div>
-
-<div id="snap" class="snap-modal">
-  <div class="snap-box">
-    <div class="snap-head">
-      <b>页面截图</b>
-      <span id="snapMeta"></span>
-      <button onclick="closeSnap()" title="关闭">✕</button>
-    </div>
-    <div class="snap-body"><img id="snapImg" alt="页面截图"></div>
-    <div class="snap-foot">
-      <button class="btn" onclick="copySnap()">复制图片</button>
-      <button class="btn primary" onclick="downloadSnap()">下载 PNG</button>
-    </div>
-  </div>
+  <div class="note">提示：所有演示页均无后端服务，数据保存在浏览器内存中，刷新页面即可恢复初始数据；点击各演示页右上角「截图」可导出当前页面 PNG。</div>
 </div>
-
-<script src="data.js"></script>
-<script src="core.js"></script>
-<script src="mobile.js"></script>
-<script src="designer.js"></script>
-<script src="admin.js"></script>
-<script src="vendor/html-to-image.js"></script>
-<script src="screenshot.js"></script>
-<script src="theme.js"></script>
-<script>
-  // 支持 ?end=client|designer|admin&view=...&menu=... 直接进入指定页面
-  const q = new URLSearchParams(location.search);
-  const end = q.get('end') || 'overview';
-  if (end === 'client' && q.get('view')) {
-    UI.client.view = q.get('view');
-    if (['home', 'orders', 'messages', 'me'].includes(q.get('view'))) UI.client.tab = q.get('view');
-  }
-  if (end === 'designer' && q.get('view')) UI.designer.view = q.get('view');
-  if (end === 'admin' && q.get('menu')) UI.admin.menu = q.get('menu');
-  if (q.get('id')) { UI.client.orderId = q.get('id'); UI.designer.taskId = q.get('id'); }
-  goEnd(end);
-</script>
 </body>
 </html>
