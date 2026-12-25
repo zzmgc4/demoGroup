@@ -13,54 +13,106 @@ body{
   background-image:radial-gradient(820px 480px at 8% -10%,rgba(22,156,136,.12),transparent 62%),radial-gradient(680px 420px at 96% -6%,rgba(242,169,59,.12),transparent 62%);
   min-height:100vh;
 }
-button{font:inherit;cursor:pointer}
+button,select{font:inherit}
+button{cursor:pointer}
 a{color:inherit;text-decoration:none}
-.bar{
-  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 22px;
-  background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid #dbece6;
-}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 22px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #dbece6}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:36px;height:36px;border-radius:11px 11px 11px 4px;display:grid;place-items:center;background:linear-gradient(140deg,#25b49c,#0f7d6c);color:#fff;font-weight:800;font-size:16px;box-shadow:0 6px 16px rgba(22,156,136,.28)}
 .brand b{display:block;font-size:14px;letter-spacing:.4px}
 .brand small{display:block;font-size:10.5px;color:#6d8a82;margin-top:1px}
 .bar-right{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.btn{border:1px solid #c5e0d8;background:#fff;color:#28544c;border-radius:9px;padding:7px 13px;font-size:12px;transition:.15s}
+.btn{border:1px solid #c5e0d8;background:#fff;color:#28544c;border-radius:9px;padding:7px 13px;font-size:12px;transition:.15s;white-space:nowrap}
 .btn:hover{border-color:#169c88;color:#0f7d6c}
 .btn.primary{background:linear-gradient(135deg,#22b29b,#0f7d6c);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 6px 16px rgba(22,156,136,.24)}
 .btn.primary:hover{filter:brightness(1.05);color:#fff}
-.btn.sun{background:linear-gradient(135deg,#f5b54b,#e0962c);border-color:transparent;color:#3a2603;font-weight:700}
-.btn.sm{padding:5px 10px;font-size:11px;border-radius:8px}
-main{max-width:1260px;margin:0 auto;padding:18px 22px 70px}
-.intro{
-  display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #dbece6;border-radius:15px;
-  padding:12px 15px;margin-bottom:14px;box-shadow:0 3px 12px rgba(20,70,60,.04);
-}
-.intro .rule{flex:1;min-width:260px;font-size:11.5px;color:#5a766e;line-height:1.75}
+.btn.sm{padding:5px 11px;font-size:11px;border-radius:8px}
+main{max-width:1260px;margin:0 auto;padding:16px 22px 70px}
+.intro{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #dbece6;border-radius:14px;padding:10px 14px;margin-bottom:12px;box-shadow:0 3px 12px rgba(20,70,60,.04)}
+.intro .rule{flex:1;min-width:260px;font-size:11px;color:#5a766e;line-height:1.7}
 .intro .rule b{color:#14322d}
 .intro .rule code{background:#eef7f3;border:1px solid #d5ebe4;border-radius:5px;padding:1px 5px;font-size:10.5px;color:#0f7d6c}
-.intro .acts{display:flex;gap:7px;flex-wrap:wrap}
+
+/* 项目选择条 */
+.picker{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(120deg,#eaf7f3,#fff 70%);border:1px solid #cfe7df;border-radius:14px;padding:11px 14px;margin-bottom:14px}
+.pk-label{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:#28544c;white-space:nowrap}
+.pk-label i{width:24px;height:24px;border-radius:8px;background:#169c88;color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px}
+.pk-select{
+  appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230f7d6c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border:1px solid #a9d8cd;border-radius:10px;padding:8px 34px 8px 12px;font-size:13px;font-weight:600;color:#14322d;min-width:270px;max-width:100%;cursor:pointer;outline:none;
+}
+.pk-select:focus{border-color:#169c88;box-shadow:0 0 0 3px rgba(22,156,136,.14)}
+.pk-hint{flex:1;min-width:200px;font-size:10.5px;color:#6d8a82;line-height:1.6}
+.pk-hint b{color:#0f7d6c}
+.pk-acts{display:flex;gap:7px}
+
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
-.projects{display:flex;flex-direction:column;gap:13px;min-width:0}
-.proj{background:#fff;border:1px solid #dbece6;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(20,70,60,.045)}
-.proj-hd{display:flex;gap:11px;align-items:flex-start;padding:14px 16px;background:linear-gradient(120deg,#f4fbf8,#fff 70%);border-bottom:1px solid #e4f1ec}
-.proj-hd .chk{margin-top:3px}
-.proj-t{flex:1;min-width:0;display:flex;gap:10px;align-items:flex-start}
-.no{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,#2cc4ab,#0f7d6c);color:#fff;font-size:11.5px;font-weight:800;font-family:ui-monospace,monospace}
-.proj:nth-child(2) .no{background:linear-gradient(140deg,#f5b54b,#dd9226);color:#3a2603}
-.proj:nth-child(3) .no{background:linear-gradient(140deg,#ef8a5d,#c64e2a)}
-.proj:nth-child(4) .no{background:linear-gradient(140deg,#e07aa4,#b03d6a)}
-.proj:nth-child(5) .no{background:linear-gradient(140deg,#e2563f,#a9271e)}
-.proj:nth-child(6) .no{background:linear-gradient(140deg,#3d8f7a,#1f5a4c)}
-.proj-t h2{margin:0;font-size:15px;letter-spacing:.2px;line-height:1.35}
-.proj-t h2 span{font-weight:400;color:#5a766e;font-size:12px;margin-left:5px}
-.proj-t h2 small{display:inline-block;font-size:9px;letter-spacing:1.4px;color:#8ba69d;font-weight:500;margin-left:7px;vertical-align:middle}
-.proj-t p{margin:4px 0 6px;font-size:11px;color:#5a766e;line-height:1.65}
+.left{min-width:0;display:flex;flex-direction:column;gap:12px}
+
+/* 全部项目汇总卡片 */
+.sec-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#28544c;margin:2px 2px 0}
+.sec-title:before{content:"";width:3px;height:13px;border-radius:2px;background:#169c88}
+.sec-title small{font-weight:400;color:#8ba69d;font-size:10.5px;margin-left:2px}
+.proj-sum{background:#fff;border:1px solid #dbece6;border-radius:15px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 4px 14px rgba(20,70,60,.04);transition:.15s;cursor:pointer;position:relative}
+.proj-sum:hover{border-color:#8fd0c2;box-shadow:0 8px 22px rgba(20,70,60,.08);transform:translateY(-1px)}
+.proj-sum .chk{margin-top:4px}
+.no{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(140deg,#2cc4ab,#0f7d6c);color:#fff;font-size:11.5px;font-weight:800;font-family:ui-monospace,monospace}
+.proj-sum.p0 .no{background:linear-gradient(140deg,#2cc4ab,#0f7d6c)}
+.proj-sum.p1 .no{background:linear-gradient(140deg,#f5b54b,#dd9226);color:#3a2603}
+.proj-sum.p2 .no{background:linear-gradient(140deg,#ef8a5d,#c64e2a)}
+.proj-sum.p3 .no{background:linear-gradient(140deg,#e07aa4,#b03d6a)}
+.proj-sum.p4 .no{background:linear-gradient(140deg,#e2563f,#a9271e)}
+.proj-sum.p5 .no{background:linear-gradient(140deg,#3d8f7a,#1f5a4c)}
+.ps-main{flex:1;min-width:0}
+.ps-main h3{margin:0;font-size:14.5px;line-height:1.4}
+.ps-main h3 span{font-weight:400;color:#5a766e;font-size:12px;margin-left:5px}
+.ps-main h3 small{font-size:9px;letter-spacing:1.2px;color:#8ba69d;font-weight:500;margin-left:6px}
+.ps-main p{margin:4px 0 7px;font-size:11px;color:#5a766e;line-height:1.65}
 .ends{display:flex;gap:5px;flex-wrap:wrap}
 .ends span{font-size:9.5px;color:#0f7d6c;background:#e8f6f2;border:1px solid #bfe2d9;padding:1px 7px;border-radius:999px}
-.proj-price{flex:none;text-align:right;min-width:118px}
-.proj-price b{display:block;font-size:17px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#0f7d6c;line-height:1.2}
-.proj-price span{display:block;font-size:9.5px;color:#7f9a92;margin-top:3px;line-height:1.5}
-.mods{padding:4px 10px 8px}
+.ps-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+.ps-stats div{background:#f7fbfa;border:1px solid #e4f0ec;border-radius:9px;padding:6px 8px}
+.ps-stats span{display:block;font-size:9px;color:#8ba69d}
+.ps-stats b{display:block;font-size:12.5px;color:#14322d;margin-top:1px;font-family:ui-monospace,monospace}
+.ps-stats b.pk{color:#0f7d6c}
+.ps-side{flex:none;text-align:right;min-width:118px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.ps-side .cur{font-size:9px;color:#8ba69d}
+.ps-side .amt{font-size:17px;font-weight:800;font-family:ui-monospace,monospace;color:#0f7d6c;line-height:1.15}
+.ps-side .meta{font-size:9px;color:#8ba69d;line-height:1.5;text-align:right}
+.ps-side .go{border:1px solid #169c88;color:#0f7d6c;background:#fff;border-radius:8px;padding:5px 11px;font-size:11px;font-weight:600;margin-top:4px;white-space:nowrap}
+.ps-side .go:hover{background:#169c88;color:#fff}
+
+/* 单项目视图 */
+.proj-head{background:#fff;border:1px solid #dbece6;border-radius:15px;padding:14px 16px;display:flex;gap:11px;align-items:flex-start;box-shadow:0 4px 14px rgba(20,70,60,.045);flex-wrap:wrap}
+.proj-head .chk{margin-top:4px}
+.ph-main{flex:1;min-width:220px}
+.ph-main h2{margin:0;font-size:16px;letter-spacing:.2px}
+.ph-main h2 span{font-weight:400;color:#5a766e;font-size:12.5px;margin-left:5px}
+.ph-main h2 small{font-size:9px;letter-spacing:1.4px;color:#8ba69d;font-weight:500;margin-left:6px}
+.ph-main p{margin:5px 0 7px;font-size:11px;color:#5a766e;line-height:1.7}
+.ph-right{flex:none;text-align:right;display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+.ph-right b{font-size:19px;font-family:ui-monospace,monospace;color:#0f7d6c}
+.ph-right span{font-size:9.5px;color:#8ba69d;line-height:1.5}
+
+.analysis{background:#fff;border:1px solid #dbece6;border-radius:15px;padding:12px 15px;box-shadow:0 4px 14px rgba(20,70,60,.04);display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.an-col h4{margin:0 0 8px;font-size:11.5px;color:#28544c;display:flex;align-items:center;gap:6px}
+.an-col h4:before{content:"";width:3px;height:11px;border-radius:2px;background:#169c88}
+.an-row{display:flex;align-items:center;gap:8px;font-size:10.5px;margin-bottom:7px}
+.an-row:last-child{margin-bottom:0}
+.an-row .nm{width:88px;color:#14322d;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.an-row .bar{flex:1;height:6px;border-radius:999px;background:#eef6f3;overflow:hidden}
+.an-row .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3ccbb4,#169c88)}
+.an-row.gold .bar i{background:linear-gradient(90deg,#f7bf5f,#e0962c)}
+.an-row.ink .bar i{background:linear-gradient(90deg,#6d9a8f,#2f6b5d)}
+.an-row .val{width:118px;text-align:right;color:#5a766e;font-family:ui-monospace,monospace;font-size:9.5px;flex:none}
+.an-note{font-size:9.5px;color:#8ba69d;line-height:1.65;margin:8px 0 0}
+
+.end-group{background:#fff;border:1px solid #dbece6;border-radius:15px;overflow:hidden;box-shadow:0 4px 14px rgba(20,70,60,.04)}
+.end-hd{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f6fbf9;border-bottom:1px solid #e4f1ec}
+.end-hd b{font-size:12.5px;color:#14322d}
+.end-hd span{font-size:10px;color:#7f9a92}
+.end-hd .sub{margin-left:auto;font-family:ui-monospace,monospace;font-size:10.5px;color:#0f7d6c;font-weight:600}
+.mods{padding:2px 8px 6px}
 .mod{display:flex;gap:10px;align-items:flex-start;padding:10px 8px;border-bottom:1px solid #eef6f2;border-radius:10px;transition:.12s;cursor:pointer}
 .mod:last-child{border-bottom:0}
 .mod:hover{background:#f7fcfa}
@@ -75,32 +127,33 @@ main{max-width:1260px;margin:0 auto;padding:18px 22px 70px}
 .lv-基础{color:#2f8f6b;background:#e8f6ee;border-color:#bfe2d2}
 .lv-标准{color:#3a76d6;background:#ebf2fd;border-color:#c2d7f7}
 .lv-复杂{color:#c98316;background:#fff3dd;border-color:#f1d7a6}
-.endtag{font-size:9px;color:#5a766e;background:#f2f7f5;border:1px solid #dceae5;border-radius:5px;padding:1px 6px}
 .pages{font-size:10px;color:#3f665d;margin-top:4px;line-height:1.6}
 .pages:before{content:"页面：";color:#8ba69d}
-.feats{font-size:10px;color:#718c84;margin-top:2px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.feats{font-size:10px;color:#718c84;margin-top:2px;line-height:1.65}
 .mod-price{flex:none;text-align:right;min-width:66px}
-.mod-price b{display:block;font-size:13px;font-family:ui-monospace,Menlo,Consolas,monospace;color:#0f7d6c;line-height:1.3}
+.mod-price b{display:block;font-size:13px;font-family:ui-monospace,monospace;color:#0f7d6c;line-height:1.3}
 .mod-price span{display:block;font-size:9.5px;color:#8ba69d;margin-top:2px}
+.mods-foot{padding:9px 14px 11px;font-size:10px;color:#8ba69d;border-top:1px dashed #e2efea;line-height:1.6}
 
 /* 右侧汇总 */
-.summary{position:sticky;top:72px;background:#fff;border:1px solid #dbece6;border-radius:16px;padding:15px;box-shadow:0 8px 26px rgba(20,70,60,.08)}
-.summary h3{margin:0 0 11px;font-size:13px;display:flex;align-items:center;gap:7px}
-.summary h3:before{content:"";width:3px;height:12px;border-radius:2px;background:#169c88}
+.summary{position:sticky;top:72px;background:#fff;border:1px solid #dbece6;border-radius:15px;padding:15px;box-shadow:0 8px 26px rgba(20,70,60,.08)}
+.summary .sm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.summary .sm-head h3{margin:0;font-size:13px;display:flex;align-items:center;gap:7px}
+.summary .sm-head h3:before{content:"";width:3px;height:12px;border-radius:2px;background:#169c88}
+.scope-tag{font-size:9.5px;color:#0f7d6c;background:#e8f6f2;border:1px solid #bfe2d9;border-radius:999px;padding:2px 8px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:11px}
 .kpis div{background:#f5fbf9;border:1px solid #e1f0eb;border-radius:10px;padding:8px 10px}
 .kpis span{display:block;font-size:9.5px;color:#7f9a92}
 .kpis b{display:block;font-size:16px;margin-top:2px;font-family:ui-monospace,monospace;color:#14322d}
 .kpis b small{font-size:10px;color:#8ba69d;font-weight:400}
-.sum-lines{max-height:260px;overflow:auto;border-top:1px solid #e8f2ee;padding-top:4px}
+.sum-lines{max-height:270px;overflow:auto;border-top:1px solid #e8f2ee;padding-top:4px}
 .sline{display:flex;align-items:center;gap:7px;padding:7px 0;border-bottom:1px dashed #e6f0ec;font-size:11px}
 .sline:last-child{border-bottom:0}
 .sline .nm{flex:1;min-width:0}
 .sline .nm b{display:block;font-weight:600;font-size:11px;color:#14322d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sline .nm span{display:block;font-size:9px;color:#8ba69d;margin-top:1px}
-.sline .nm .tag-pk{display:inline-block;font-size:8.5px;line-height:1.5;color:#c98316;background:#fff3dd;border:1px solid #f1d7a6;border-radius:4px;padding:0 5px;margin:0 0 0 4px;vertical-align:1px}
+.sline .nm > span{display:block;font-size:9px;color:#8ba69d;margin-top:1px}
+.sline .nm .tag-pk{display:inline-block;font-size:8.5px;line-height:1.5;color:#c98316;background:#fff3dd;border:1px solid #f1d7a6;border-radius:4px;padding:0 5px;margin-left:4px;vertical-align:1px}
 .sline .amt{font-family:ui-monospace,monospace;font-weight:700;color:#0f7d6c;white-space:nowrap;font-size:11.5px}
-.tag-pk{display:inline-block;font-size:8.5px;color:#c98316;background:#fff3dd;border:1px solid #f1d7a6;border-radius:4px;padding:0 4px;margin-left:3px;vertical-align:1px}
 .sum-total{margin-top:10px;padding-top:10px;border-top:1px solid #dbece6}
 .tline{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#5a766e;padding:3px 0}
 .tline b{font-family:ui-monospace,monospace;color:#14322d;font-weight:600}
@@ -110,42 +163,47 @@ main{max-width:1260px;margin:0 auto;padding:18px 22px 70px}
 .sum-acts{display:flex;gap:7px;margin-top:11px}
 .sum-acts .btn{flex:1;text-align:center}
 .sum-note{font-size:9.5px;color:#8ba69d;line-height:1.65;margin:10px 0 0}
-.sum-empty{font-size:11px;color:#8ba69d;text-align:center;padding:20px 0}
+.sum-empty{font-size:11px;color:#8ba69d;text-align:center;padding:18px 0}
 .foot{text-align:center;font-size:10px;color:#8ba69d;margin-top:20px;line-height:1.8}
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);background:#14322d;color:#fff;font-size:12px;padding:9px 16px;border-radius:9px;opacity:0;pointer-events:none;transition:.2s;z-index:50;box-shadow:0 10px 26px rgba(0,0,0,.22)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .shake{animation:shake .28s}
 @keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.chk{display:inline-flex;align-items:center}
+.chk input{width:17px;height:17px;accent-color:#169c88;cursor:pointer}
 
 @media (max-width:960px){
   .layout{grid-template-columns:1fr}
   .summary{position:static}
 }
-@media (max-width:560px){
+@media (max-width:640px){
   main{padding:12px 12px 50px}
-  .bar{padding:9px 12px}
-  .proj-hd{flex-wrap:wrap;padding:12px}
-  .proj-price{text-align:left;margin-left:32px;min-width:0}
-  .feats{-webkit-line-clamp:4}
+  .topbar{padding:9px 12px}
+  .pk-select{min-width:0;width:100%;flex:1}
+  .pk-label{width:100%}
+  .analysis{grid-template-columns:1fr}
+  .proj-sum{flex-wrap:wrap;padding:12px}
+  .ps-side{text-align:left;align-items:flex-start;margin-left:32px;min-width:0}
+  .ps-stats{grid-template-columns:1fr 1fr}
 }
 @media print{
   body{background:#fff}
-  .bar,.intro .acts,.sum-acts,.no-print{display:none!important}
+  .topbar,.intro,.picker,.sum-acts,.ps-side .go,.no-print{display:none!important}
   main{padding:0;max-width:none}
   .layout{display:block}
   .summary{position:static;box-shadow:none;margin-top:14px;page-break-inside:avoid}
-  .proj{box-shadow:none;page-break-inside:avoid}
+  .proj-sum,.proj-head,.analysis,.end-group{box-shadow:none;page-break-inside:avoid}
   .sum-lines{max-height:none;overflow:visible}
-  .mod input,.proj-hd input{display:none}
+  .chk input,.mod input{display:none}
 }
 </style>
 </head>
 <body>
 
-<header class="bar">
+<header class="topbar">
   <div class="brand">
     <span class="logo">价</span>
-    <div><b>项目估价 · 对外报价</b><small>前端 POC · 模块化报价工具</small></div>
+    <div><b>项目估价 · 对外报价</b><small>前端 POC · 按项目分析报价</small></div>
   </div>
   <div class="bar-right">
     <a class="btn" href="../index.html">← 返回演示库</a>
@@ -157,17 +215,23 @@ main{max-width:1260px;margin:0 auto;padding:18px 22px 70px}
 <main>
   <section class="intro">
     <div class="rule">
-      <b>计价规则：</b>参考单价 <code id="ruleUnit">¥1,000 / 人天</code>，模块价格 = 人天 × 单价（四舍五入到百元）；全选某个项目的全部模块自动按 <b>整包 9 折</b>计算，只选部分模块按模块单价累加。<br>
+      <b>计价规则：</b>参考单价 <code id="ruleUnit">¥1,000 / 人天</code>，模块价格 = 人天 × 单价（四舍五入到百元）；全选某个项目全部模块自动按 <b>整包 9 折</b>，只选部分模块按模块单价累加。
       <b>报价范围：</b>前端 POC 页面与交互演示（不含服务端接口、真实支付 / 短信 / 存储、部署运维与长期维护）；最终以商务确认为准。
     </div>
-    <div class="acts">
-      <button class="btn sm" id="selAll">全选</button>
-      <button class="btn sm" id="clearAll">清空</button>
+  </section>
+
+  <section class="picker">
+    <span class="pk-label"><i>选</i>项目选择</span>
+    <select id="projSelect" class="pk-select" aria-label="选择要分析的项目"></select>
+    <div class="pk-hint" id="pkHint"></div>
+    <div class="pk-acts">
+      <button class="btn sm" id="selAll">全选当前</button>
+      <button class="btn sm" id="clearAll">清空当前</button>
     </div>
   </section>
 
   <div class="layout">
-    <section class="projects" id="projects"></section>
+    <div class="left" id="left"></div>
     <aside class="summary" id="summary"></aside>
   </div>
 
@@ -185,67 +249,167 @@ main{max-width:1260px;margin:0 auto;padding:18px 22px 70px}
   const state = new Set();
   PROJECTS.forEach(p => p.modules.forEach(m => state.add(m.id)));
   const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = n => '¥' + Number(n).toLocaleString('zh-CN');
   const trimDays = n => String(Math.round(n * 100) / 100);
+  let current = 'all';
   let toastTimer;
 
   function toast(msg) {
     const t = $('#toast'); t.textContent = msg; t.classList.add('on');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 1900);
   }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  }
-
   function projectStats(p) {
     const sel = p.modules.filter(m => state.has(m.id));
-    const at = sel.reduce((s, m) => s + m.effortDays, 0);
+    const days = Math.round(sel.reduce((s, m) => s + m.effortDays, 0) * 100) / 100;
     const gross = sel.reduce((s, m) => s + m.price, 0);
     const full = sel.length === p.modules.length;
     const net = full ? p.quote.packagePrice : gross;
-    return { sel, days: Math.round(at * 100) / 100, gross, net, full, discount: gross - net };
+    return { sel, days, gross, net, full, discount: gross - net };
   }
 
-  function renderProjects() {
-    const box = $('#projects');
-    box.innerHTML = PROJECTS.map(p => `
-      <article class="proj" data-proj="${esc(p.project.id)}">
-        <div class="proj-hd">
-          <label class="chk"><input type="checkbox" data-pid="${esc(p.project.id)}" checked></label>
-          <div class="proj-t">
-            <div class="no">${esc(p.project.no)}</div>
-            <div>
-              <h2>${esc(p.project.name)}<span>${esc(p.project.subtitle)}</span><small>${esc(p.project.englishName)}</small></h2>
-              <p>${esc(p.project.summary)}</p>
-              <div class="ends">${p.project.ends.map(e => `<span>${esc(e)}</span>`).join('')}</div>
+  /* ---------- 项目选择下拉 ---------- */
+  function initSelect() {
+    const sel = $('#projSelect');
+    sel.innerHTML = `<option value="all">全部项目（${PROJECTS.length} 个项目汇总分析）</option>` +
+      PROJECTS.map(p => `<option value="${esc(p.project.id)}">${esc(p.project.no)} ${esc(p.project.name)} · ${esc(p.project.subtitle)}</option>`).join('');
+    sel.value = current;
+  }
+  function updateHint() {
+    const el = $('#pkHint');
+    if (current === 'all') {
+      const tot = PROJECTS.reduce((a, p) => ({
+        mods: a.mods + p.modules.length, days: a.days + p.quote.effortDays,
+        gross: a.gross + p.quote.modulesPrice, pkg: a.pkg + p.quote.packagePrice
+      }), { mods: 0, days: 0, gross: 0, pkg: 0 });
+      el.innerHTML = `按项目查看汇总；选择下方任意项目可查看<strong>端分布、级别构成与模块明细</strong>。全部项目：<b>${tot.mods}</b> 模块 · <b>${trimDays(tot.days)}</b> 人天 · 整包参考价 <b>${money(tot.pkg)}</b>`;
+    } else {
+      const p = PROJECTS.find(x => x.project.id === current);
+      if (!p) return;
+      el.innerHTML = `当前项目：<b>${esc(p.project.name)}</b> · ${p.quote.moduleCount} 个模块 · ${trimDays(p.quote.effortDays)} 人天 · 模块合计 ${money(p.quote.modulesPrice)} · 整包 9 折 <b>${money(p.quote.packagePrice)}</b>`;
+    }
+    const selAll = $('#selAll'), clearAll = $('#clearAll');
+    if (selAll) selAll.textContent = current === 'all' ? '全选全部' : '全选本项目';
+    if (clearAll) clearAll.textContent = current === 'all' ? '清空全部' : '清空本项目';
+  }
+
+  /* ---------- 渲染左侧：全部项目汇总 ---------- */
+  function renderAll() {
+    $('#left').innerHTML = `
+      <div class="sec-title">项目汇总（按项目分析）<small>勾选项目可计入/不计入报价，点击卡片查看该项目模块分析</small></div>
+      ${PROJECTS.map((p, idx) => {
+        const q = p.quote;
+        return `<div class="proj-sum p${idx}" data-open="${esc(p.project.id)}">
+          <label class="chk no-open" title="选择 / 取消整个项目"><input type="checkbox" data-pid="${esc(p.project.id)}"></label>
+          <div class="no">${esc(p.project.no)}</div>
+          <div class="ps-main">
+            <h3>${esc(p.project.name)}<span>${esc(p.project.subtitle)}</span><small>${esc(p.project.englishName)}</small></h3>
+            <p>${esc(p.project.summary)}</p>
+            <div class="ends">${p.project.ends.map(e => `<span>${esc(e)}</span>`).join('')}</div>
+            <div class="ps-stats">
+              <div><span>模块数</span><b>${q.moduleCount} 个</b></div>
+              <div><span>评估人天</span><b>${trimDays(q.effortDays)}</b></div>
+              <div><span>模块合计</span><b>${money(q.modulesPrice)}</b></div>
+              <div><span>整包参考价（9 折）</span><b class="pk">${money(q.packagePrice)}</b></div>
             </div>
           </div>
-          <div class="proj-price"><b data-pnet="${esc(p.project.id)}"></b><span data-pmeta="${esc(p.project.id)}"></span></div>
-        </div>
-        <div class="mods">
-          ${p.modules.map(m => `
-            <label class="mod" title="${esc(m.features.join('；'))}">
-              <input type="checkbox" data-mid="${esc(m.id)}" checked>
-              <div class="mod-main">
-                <div class="mod-top">
-                  <code>${esc(m.id)}</code><b>${esc(m.name)}</b>
-                  <span class="lv lv-${esc(m.level)}">${esc(m.level)}</span>
-                  <span class="endtag">${esc(m.end)}</span>
-                </div>
-                <div class="pages">${esc(m.pages.join(' / '))}</div>
-                <div class="feats">${esc(m.features.join('；'))}</div>
-              </div>
-              <div class="mod-price"><b>${money(m.price)}</b><span>${trimDays(m.effortDays)} 人天</span></div>
-            </label>`).join('')}
-        </div>
-      </article>`).join('');
+          <div class="ps-side">
+            <span class="cur">当前计入报价</span>
+            <div class="amt" data-cnet="${esc(p.project.id)}"></div>
+            <span class="meta" data-cmeta="${esc(p.project.id)}"></span>
+            <button class="go no-open" onclick="event.stopPropagation();document.getElementById('projSelect').value='${esc(p.project.id)}';document.getElementById('projSelect').dispatchEvent(new Event('change'))">查看分析 →</button>
+          </div>
+        </div>`;
+      }).join('')}`;
   }
 
+  /* ---------- 渲染左侧：单项目分析 ---------- */
+  function renderProject(p) {
+    const q = p.quote;
+    const ends = p.project.ends.map(end => {
+      const ms = p.modules.filter(m => m.end === end);
+      return { end, n: ms.length, days: Math.round(ms.reduce((s, m) => s + m.effortDays, 0) * 100) / 100, price: ms.reduce((s, m) => s + m.price, 0) };
+    });
+    const maxEnd = Math.max(...ends.map(e => e.days), 1);
+    const lvNames = ['基础', '标准', '复杂'];
+    const lvs = lvNames.map(lv => {
+      const ms = p.modules.filter(m => m.level === lv);
+      return { lv, n: ms.length, days: Math.round(ms.reduce((s, m) => s + m.effortDays, 0) * 100) / 100, price: ms.reduce((s, m) => s + m.price, 0) };
+    });
+    const maxLv = Math.max(...lvs.map(e => e.days), 1);
+    const analysis = `<div class="analysis">
+      <div class="an-col">
+        <h4>按端分析（模块数 / 人天 / 金额）</h4>
+        ${ends.map((e, i) => `<div class="an-row ${i === 1 ? 'gold' : i === 2 ? 'ink' : ''}">
+          <span class="nm">${esc(e.end)}</span>
+          <div class="bar"><i style="width:${Math.round(e.days / maxEnd * 100)}%"></i></div>
+          <span class="val">${e.n} 模块 · ${trimDays(e.days)} 人天 · ${money(e.price)}</span>
+        </div>`).join('')}
+        <p class="an-note">模块合计 ${money(q.modulesPrice)}，全选本项目全部模块按整包 9 折为 ${money(q.packagePrice)}（优惠 ${money(q.modulesPrice - q.packagePrice)}）。</p>
+      </div>
+      <div class="an-col">
+        <h4>按复杂度分析（基础 ≤1 / 标准 ≤2 / 复杂 >2 人天）</h4>
+        ${lvs.map((e, i) => `<div class="an-row ${i === 1 ? 'gold' : i === 2 ? 'ink' : ''}">
+          <span class="nm">${e.lv}</span>
+          <div class="bar"><i style="width:${e.n ? Math.round(e.days / maxLv * 100) : 0}%"></i></div>
+          <span class="val">${e.n} 模块 · ${trimDays(e.days)} 人天 · ${money(e.price)}</span>
+        </div>`).join('')}
+        <p class="an-note">评估口径：按页面数量、交互复杂度与跨端联动程度估算人天；可单独勾选/取消模块，右侧实时重算。</p>
+      </div>
+    </div>`;
+
+    const groups = p.project.ends.map(end => {
+      const ms = p.modules.filter(m => m.end === end);
+      if (!ms.length) return '';
+      const subDays = Math.round(ms.reduce((s, m) => s + m.effortDays, 0) * 100) / 100;
+      const subPrice = ms.reduce((s, m) => s + m.price, 0);
+      return `<div class="end-group">
+        <div class="end-hd"><b>${esc(end)}</b><span>${ms.length} 个模块</span><span class="sub">${trimDays(subDays)} 人天 · ${money(subPrice)}</span></div>
+        <div class="mods">
+          ${ms.map(m => `<label class="mod" title="${esc(m.features.join('；'))}">
+            <input type="checkbox" data-mid="${esc(m.id)}">
+            <div class="mod-main">
+              <div class="mod-top"><code>${esc(m.id)}</code><b>${esc(m.name)}</b><span class="lv lv-${esc(m.level)}">${esc(m.level)}</span></div>
+              <div class="pages">${esc(m.pages.join(' / '))}</div>
+              <div class="feats">${esc(m.features.join('；'))}</div>
+            </div>
+            <div class="mod-price"><b>${money(m.price)}</b><span>${trimDays(m.effortDays)} 人天</span></div>
+          </label>`).join('')}
+        </div>
+        <div class="mods-foot">按端小计：${ms.length} 个模块 · ${trimDays(subDays)} 人天 · ${money(subPrice)}；勾选后计入右侧本项目报价。</div>
+      </div>`;
+    }).join('');
+
+    $('#left').innerHTML = `
+      <div class="proj-head">
+        <label class="chk" title="全选 / 取消本项目全部模块"><input type="checkbox" data-pid="${esc(p.project.id)}"></label>
+        <div class="no">${esc(p.project.no)}</div>
+        <div class="ph-main">
+          <h2>${esc(p.project.name)}<span>${esc(p.project.subtitle)}</span><small>${esc(p.project.englishName)}</small></h2>
+          <p>${esc(p.project.summary)}</p>
+          <div class="ends">${p.project.ends.map(e => `<span>${esc(e)}</span>`).join('')}<span>${q.moduleCount} 个模块</span><span>${trimDays(q.effortDays)} 人天</span></div>
+        </div>
+        <div class="ph-right"><b>${money(q.packagePrice)}</b><span>整包参考价（9 折）<br>模块合计 ${money(q.modulesPrice)}</span></div>
+      </div>
+      ${analysis}
+      ${groups}
+      <p class="an-note" style="text-align:center;margin-top:2px">切换项目请使用上方「项目选择」下拉；全部项目视图下可勾选整个项目。</p>`;
+  }
+
+  function renderLeft() {
+    if (current === 'all') renderAll();
+    else {
+      const p = PROJECTS.find(x => x.project.id === current);
+      if (p) renderProject(p); else renderAll();
+    }
+  }
+
+  /* ---------- 同步勾选与卡片金额 ---------- */
   function syncChecks() {
     document.querySelectorAll('input[data-mid]').forEach(cb => {
       const on = state.has(cb.dataset.mid);
       cb.checked = on;
-      cb.closest('.mod').classList.toggle('unsel', !on);
+      const row = cb.closest('.mod'); if (row) row.classList.toggle('unsel', !on);
     });
     document.querySelectorAll('input[data-pid]').forEach(cb => {
       const p = PROJECTS.find(x => x.project.id === cb.dataset.pid);
@@ -255,51 +419,57 @@ main{max-width:1260px;margin:0 auto;padding:18px 22px 70px}
     });
     PROJECTS.forEach(p => {
       const st = projectStats(p);
-      const netEl = document.querySelector(`[data-pnet="${p.project.id}"]`);
-      const metaEl = document.querySelector(`[data-pmeta="${p.project.id}"]`);
-      if (netEl) netEl.textContent = st.sel.length ? money(st.net) : '—';
+      const netEl = document.querySelector(`[data-cnet="${p.project.id}"]`);
+      const metaEl = document.querySelector(`[data-cmeta="${p.project.id}"]`);
+      if (netEl) netEl.textContent = st.sel.length ? money(st.net) : '未计入';
       if (metaEl) metaEl.textContent = st.sel.length
         ? (st.full ? `整包 ${p.modules.length} 模块 · 9 折` : `已选 ${st.sel.length}/${p.modules.length} 模块 · 按模块计`)
-        : '未选择';
+        : `未选（整包 ${money(p.quote.packagePrice)}）`;
     });
   }
 
+  /* ---------- 右侧汇总 ---------- */
+  function scopeProjects() {
+    return current === 'all' ? PROJECTS : PROJECTS.filter(p => p.project.id === current);
+  }
   function renderSummary() {
-    const rows = PROJECTS.map(p => ({ p, st: projectStats(p) })).filter(x => x.st.sel.length);
+    const scopes = scopeProjects();
+    const rows = scopes.map(p => ({ p, st: projectStats(p) })).filter(x => x.st.sel.length);
     const grand = {
       modules: rows.reduce((s, x) => s + x.st.sel.length, 0),
+      scopeModules: scopes.reduce((s, p) => s + p.modules.length, 0),
       days: Math.round(rows.reduce((s, x) => s + x.st.days, 0) * 100) / 100,
       gross: rows.reduce((s, x) => s + x.st.gross, 0),
       net: rows.reduce((s, x) => s + x.st.net, 0)
     };
     const disc = grand.gross - grand.net;
+    const scopeName = current === 'all' ? `全部项目 · ${rows.length}/${PROJECTS.length}` : (PROJECTS.find(p => p.project.id === current) || {}).project.name || '';
     $('#summary').innerHTML = `
-      <h3>报价汇总</h3>
+      <div class="sm-head"><h3>报价汇总</h3><span class="scope-tag" title="${esc(scopeName)}">${esc(scopeName)}</span></div>
       <div class="kpis">
-        <div><span>已选模块</span><b>${grand.modules}<small> / ${PROJECTS.reduce((s, p) => s + p.modules.length, 0)}</small></b></div>
+        <div><span>已选模块</span><b>${grand.modules}<small> / ${grand.scopeModules}</small></b></div>
         <div><span>评估人天</span><b>${trimDays(grand.days)}</b></div>
       </div>
       <div class="sum-lines">
         ${rows.length ? rows.map(({ p, st }) => `
           <div class="sline">
-            <div class="nm"><b>${esc(p.project.no)} ${esc(p.project.name)}${st.full ? '<span class="tag-pk">整包 9 折</span>' : ''}</b><span>已选 ${st.sel.length}/${p.modules.length} 模块 · ${trimDays(st.days)} 人天</span></div>
+            <div class="nm"><b>${esc(p.project.no)} ${esc(p.project.name)}${st.full ? '<span class="tag-pk">整包 9 折</span>' : ''}</b><span>${st.sel.length}/${p.modules.length} 模块 · ${trimDays(st.days)} 人天</span></div>
             <div class="amt">${money(st.net)}</div>
-          </div>`).join('') : '<div class="sum-empty">还没有选择任何模块</div>'}
+          </div>`).join('') : `<div class="sum-empty">${current === 'all' ? '还没有勾选任何项目' : '当前项目还没有勾选模块'}</div>`}
       </div>
       <div class="sum-total">
         <div class="tline"><span>模块合计</span><b>${money(grand.gross)}</b></div>
         <div class="tline disc"><span>整包优惠（9 折）</span><b>-${money(disc)}</b></div>
         <div class="tline grand"><span>报价合计</span><b>${money(grand.net)}</b></div>
       </div>
-      <div class="sum-acts">
-        <button class="btn primary" id="copyBtn">复制报价清单</button>
-      </div>
-      <p class="sum-note">${esc(RULES.scopeLabel || '')}<br>报价为前端 POC 参考价，最终以商务确认为准。</p>`;
+      <div class="sum-acts"><button class="btn primary" id="copyBtn">${current === 'all' ? '复制所选项目报价' : '复制本项目报价'}</button></div>
+      <p class="sum-note">${esc(RULES.scopeLabel || '')}<br>整包 9 折仅在全选某个项目全部模块时生效；报价为前端 POC 参考价，最终以商务确认为准。</p>`;
     $('#copyBtn').addEventListener('click', copyQuote);
   }
 
+  /* ---------- 复制报价 ---------- */
   function buildQuoteText() {
-    const rows = PROJECTS.map(p => ({ p, st: projectStats(p) })).filter(x => x.st.sel.length);
+    const rows = scopeProjects().map(p => ({ p, st: projectStats(p) })).filter(x => x.st.sel.length);
     const grand = {
       modules: rows.reduce((s, x) => s + x.st.sel.length, 0),
       days: Math.round(rows.reduce((s, x) => s + x.st.days, 0) * 100) / 100,
@@ -307,7 +477,7 @@ main{max-width:1260px;margin:0 auto;padding:18px 22px 70px}
       net: rows.reduce((s, x) => s + x.st.net, 0)
     };
     const L = [];
-    L.push('【前端 POC 项目报价单】');
+    L.push(current === 'all' ? '【前端 POC 项目报价单 · 全部项目】' : `【前端 POC 项目报价单 · ${rows[0] ? rows[0].p.project.name + ' · ' + rows[0].p.project.subtitle : ''}】`);
     L.push(`计价：参考单价 ${money(RULES.unitPrice)}/人天；全选项目全部模块按整包 9 折，部分模块按单价累加。`);
     L.push(`范围：${RULES.scopeLabel || '前端 POC 页面与交互演示'}`);
     L.push('');
@@ -321,17 +491,17 @@ main{max-width:1260px;margin:0 auto;padding:18px 22px 70px}
     L.push(`报价合计：${money(grand.net)}（${grand.modules} 个模块 / ${trimDays(grand.days)} 人天）`);
     L.push('');
     L.push('说明：以上为前端 POC 页面与交互演示报价，不含服务端接口、真实支付/短信/存储、部署运维与长期维护；最终以商务确认为准。');
-    return L.join('\n');
+    return { text: L.join('\n'), empty: !rows.length };
   }
-
   async function copyQuote() {
-    const txt = buildQuoteText();
+    const q = buildQuoteText();
+    if (q.empty) { toast(current === 'all' ? '请先勾选至少一个项目' : '请先勾选至少一个模块'); return; }
     try {
-      await navigator.clipboard.writeText(txt);
+      await navigator.clipboard.writeText(q.text);
       toast('已复制报价清单，可直接粘贴发送');
     } catch (e) {
       const ta = document.createElement('textarea');
-      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      ta.value = q.text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); toast('已复制报价清单，可直接粘贴发送'); }
       catch (e2) { toast('复制失败，请手动选择复制'); }
@@ -341,7 +511,14 @@ main{max-width:1260px;margin:0 auto;padding:18px 22px 70px}
   }
 
   function refresh() { syncChecks(); renderSummary(); }
+  function setCurrent(pid) {
+    current = pid && PROJECTS.some(p => p.project.id === pid) ? pid : 'all';
+    const sel = $('#projSelect'); if (sel && sel.value !== current) sel.value = current;
+    renderLeft(); updateHint(); refresh();
+  }
 
+  /* ---------- 事件 ---------- */
+  $('#projSelect').addEventListener('change', e => setCurrent(e.target.value));
   document.addEventListener('change', e => {
     const t = e.target;
     if (t.matches('input[data-mid]')) {
@@ -349,16 +526,29 @@ main{max-width:1260px;margin:0 auto;padding:18px 22px 70px}
       refresh();
     } else if (t.matches('input[data-pid]')) {
       const p = PROJECTS.find(x => x.project.id === t.dataset.pid);
-      p.modules.forEach(m => t.checked ? state.add(m.id) : state.delete(m.id));
+      if (!p) return;
+      if (t.checked) p.modules.forEach(m => state.add(m.id));
+      else p.modules.forEach(m => state.delete(m.id));
       refresh();
     }
   });
-  $('#selAll').addEventListener('click', () => { PROJECTS.forEach(p => p.modules.forEach(m => state.add(m.id))); refresh(); });
-  $('#clearAll').addEventListener('click', () => { state.clear(); refresh(); });
-  if ($('#ruleUnit')) $('#ruleUnit').textContent = money(RULES.unitPrice || 1000) + ' / ' + (RULES.unit || '人天');
+  $('#left').addEventListener('click', e => {
+    if (e.target.closest('.no-open')) return;
+    const card = e.target.closest('.proj-sum,.proj-head');
+    if (card && card.dataset.open) setCurrent(card.dataset.open);
+  });
+  $('#selAll').addEventListener('click', () => {
+    scopeProjects().forEach(p => p.modules.forEach(m => state.add(m.id)));
+    refresh();
+  });
+  $('#clearAll').addEventListener('click', () => {
+    scopeProjects().forEach(p => p.modules.forEach(m => state.delete(m.id)));
+    refresh();
+  });
 
-  renderProjects();
-  refresh();
+  if ($('#ruleUnit')) $('#ruleUnit').textContent = money(RULES.unitPrice || 1000) + ' / ' + (RULES.unit || '人天');
+  initSelect();
+  setCurrent('all');
 })();
 </script>
 </body>
