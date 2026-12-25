@@ -1,0 +1,224 @@
+/* ============================================================
+   灶上鲜 · 顾客点餐 H5
+   ============================================================ */
+.device-page{padding-top:8px}
+.device-wrap{display:flex;justify-content:center;padding:8px 0 10px}
+.phone{
+  width:380px;height:778px;flex:none;border-radius:44px;padding:9px;position:relative;
+  background:var(--phone-frame);border:1px solid var(--phone-edge);
+  box-shadow:0 30px 80px rgba(90,55,20,.22),0 0 0 5px color-mix(in srgb,var(--surface) 65%,transparent),0 0 60px var(--glow1);
+}
+html.theme-dark .phone{box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 5px rgba(15,12,8,.75)}
+.phone-screen{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--screen);border:1px solid var(--line);display:flex;flex-direction:column}
+.statusbar{display:flex;align-items:center;justify-content:space-between;padding:11px 22px 4px;font-size:10.5px;color:var(--text);flex:none;letter-spacing:.4px;font-weight:600;background:var(--c-top-bg,var(--screen))}
+.statusbar .sb-right{display:flex;gap:3px;align-items:center}
+.statusbar .sb-right i{width:3px;height:7px;background:currentColor;border-radius:1px;display:block;opacity:.85}
+.statusbar .sb-right i:nth-child(2){height:9px}
+.statusbar .sb-right i:nth-child(3){height:11px}
+.statusbar .batt{width:17px;height:9px;border:1.4px solid currentColor;border-radius:3px;position:relative;margin-left:4px;opacity:.85}
+.statusbar .batt:after{content:"";position:absolute;inset:1.5px;background:currentColor;border-radius:1px}
+.phone-screen.dark-top .statusbar{background:#a6281f;color:#fff}
+
+.m-top{flex:none;padding:6px 16px 8px}
+.m-header{display:flex;align-items:center;gap:9px}
+.m-header .back{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;flex:none}
+.m-header .back:hover{border-color:var(--brand);color:var(--brand)}
+.m-header .back svg{width:15px;height:15px}
+.m-header h2{margin:0;font-size:16px;letter-spacing:.3px;font-family:"Songti SC","STSong","SimSun",serif}
+.m-header p{margin:2px 0 0;font-size:10px;color:var(--text-3)}
+.m-header .m-tag{margin-left:auto;font-size:9.5px;color:var(--brand-2);background:var(--brand-soft);border:1px solid var(--brand-line);padding:2px 8px;border-radius:6px;white-space:nowrap;font-weight:500}
+.m-body{flex:1;overflow-y:auto;overflow-x:hidden;padding:2px 16px 22px;scrollbar-width:thin}
+.m-body::-webkit-scrollbar{width:4px}
+.m-body::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
+
+.tabbar{display:flex;border-top:1px solid var(--line);background:var(--surface);padding:6px 2px 9px;flex:none;z-index:6}
+.tab{flex:1;background:none;border:0;color:var(--text-3);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;cursor:pointer;position:relative;padding:3px 0}
+.tab svg{width:20px;height:20px}
+.tab.on{color:var(--brand);font-weight:600}
+.tab .dot{position:absolute;top:-2px;right:24%;background:var(--brand);color:#fff;font-size:8.5px;font-style:normal;min-width:14px;height:14px;border-radius:999px;display:grid;place-items:center;padding:0 3px;font-weight:700}
+
+/* ---------- 顶部桌台与门店 ---------- */
+.c-top{flex:none;background:linear-gradient(135deg,#b62e24,#9a231b 60%,#8a1d16);color:#fff;padding:2px 16px 13px;position:relative;overflow:hidden}
+.c-top:after{content:"";position:absolute;right:-40px;top:-50px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.07)}
+.c-top-row{display:flex;align-items:center;gap:8px;position:relative;z-index:1}
+.c-top-name{font-family:"Songti SC","STSong","SimSun",serif;font-size:17px;font-weight:700;letter-spacing:2px}
+.c-top-sub{font-size:9px;opacity:.78;margin-top:1px;letter-spacing:.3px}
+.c-table-pill{
+  margin-left:auto;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;
+  border-radius:999px;font-size:10.5px;font-weight:600;padding:5px 11px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px;
+}
+.c-table-pill svg{width:12px;height:12px}
+.c-table-tip{margin-top:9px;font-size:9.5px;opacity:.82;position:relative;z-index:1;display:flex;align-items:center;gap:5px}
+.c-table-tip:before{content:"";width:5px;height:5px;border-radius:50%;background:#ffd28a}
+
+/* ---------- 点餐菜单 ---------- */
+.c-menu-wrap{flex:1;display:flex;min-height:0;overflow:hidden;background:var(--screen)}
+.c-side{width:88px;flex:none;overflow-y:auto;background:var(--surface-3);padding:6px 0 80px;scrollbar-width:none}
+.c-side::-webkit-scrollbar{display:none}
+.c-cat{
+  display:block;width:100%;border:0;background:transparent;border-left:3px solid transparent;text-align:center;
+  padding:13px 4px;font-size:11px;color:var(--text-2);cursor:pointer;line-height:1.35;
+}
+.c-cat.on{background:var(--screen);color:var(--brand);font-weight:700;border-left-color:var(--brand);font-size:11.5px}
+.c-main{flex:1;min-width:0;overflow-y:auto;padding:10px 12px 112px;scrollbar-width:thin}
+.c-main::-webkit-scrollbar{width:4px}
+.c-main::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
+.c-strip{
+  display:flex;align-items:center;gap:7px;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);
+  color:var(--text-2);border-radius:10px;padding:8px 10px;font-size:10px;margin-bottom:10px;line-height:1.5;
+}
+.c-strip b{color:var(--brand-2)}
+.c-strip svg{width:13px;height:13px;flex:none;color:var(--gold-2)}
+.dcat-title{font-size:12.5px;font-weight:700;margin:2px 0 8px;display:flex;align-items:center;gap:6px;font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.5px}
+.dcat-title small{font-size:9.5px;color:var(--text-3);font-family:inherit;font-weight:400;margin-left:auto}
+
+.dish{display:flex;gap:10px;padding:10px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px;position:relative}
+.dish.out{opacity:.62}
+.dish .art{width:64px;height:64px;border-radius:13px}
+.dish .art svg{width:32px;height:32px}
+.dish-i{flex:1;min-width:0}
+.dish-name{font-size:12.5px;font-weight:600;color:var(--text);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dish-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.tag-mini{font-size:8.5px;padding:1px 5px;border-radius:4px;line-height:1.5}
+.tag-mini.signature{color:#fff;background:linear-gradient(135deg,#d94a3d,#a9271e)}
+.tag-mini.hot{color:var(--brand-2);background:var(--brand-soft);border:1px solid var(--brand-line)}
+.tag-mini.spicy{color:var(--red);background:var(--red-soft)}
+.tag-mini.sold{color:var(--text-3);background:var(--surface-3)}
+.dish-desc{font-size:9.5px;color:var(--text-3);line-height:1.55;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dish-bot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px}
+.dprice{color:var(--brand-2);font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:15px}
+.dprice:before{content:"¥";font-size:10px;margin-right:1px}
+.dprice small{font-size:9px;font-weight:400;color:var(--text-3);font-family:inherit;margin-left:2px}
+.spec-btn{border:1px solid var(--brand);background:var(--brand);color:#fff;font-size:10px;font-weight:600;padding:4px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.spec-btn.again{background:var(--surface);color:var(--brand)}
+.qty-badge{font-size:9px;color:var(--brand);font-weight:600;margin-right:4px}
+.out-tag{position:absolute;right:10px;top:10px;font-size:9px;background:var(--ink);color:#fff;padding:2px 7px;border-radius:999px}
+.step-ctl{display:inline-flex;align-items:center;border:1px solid var(--brand-line);border-radius:999px;overflow:hidden;background:var(--surface);height:24px;flex:none}
+.step-ctl button{width:25px;height:100%;border:0;background:transparent;color:var(--brand);font-size:14px;cursor:pointer;display:grid;place-items:center;padding:0;line-height:1}
+.step-ctl button:disabled{opacity:.3;cursor:not-allowed}
+.step-ctl button.plus{background:var(--brand);color:#fff}
+.step-ctl span{min-width:22px;text-align:center;font-size:11px;font-weight:600;font-family:ui-monospace,monospace}
+.art{display:grid;place-items:center;position:relative;overflow:hidden;flex:none}
+.art svg{position:relative;z-index:1}
+.art.c-招牌热菜{background:linear-gradient(145deg,#ffe2d8,#ffc2ad);color:#b53223}
+.art.c-家常小炒{background:linear-gradient(145deg,#fff0cc,#ffdb96);color:#a66a0b}
+.art.c-凉菜{background:linear-gradient(145deg,#e3f3de,#bfe3b5);color:#337d3c}
+.art.c-汤羹{background:linear-gradient(145deg,#fdecd5,#f8d3a5);color:#a86520}
+.art.c-主食{background:linear-gradient(145deg,#f3eadc,#e4d2b7);color:#7c5a2b}
+.art.c-饮品{background:linear-gradient(145deg,#deefff,#b9d7f8);color:#2b69a8}
+html.theme-dark .art.c-招牌热菜{background:linear-gradient(145deg,#4a231b,#33160f);color:#ff9d82}
+html.theme-dark .art.c-家常小炒{background:linear-gradient(145deg,#483715,#33260d);color:#ffc86b}
+html.theme-dark .art.c-凉菜{background:linear-gradient(145deg,#1f3b23,#142a18);color:#8fdb98}
+html.theme-dark .art.c-汤羹{background:linear-gradient(145deg,#46301a,#2f1e0e);color:#ffb878}
+html.theme-dark .art.c-主食{background:linear-gradient(145deg,#3b3024,#2a2118);color:#e2c290}
+html.theme-dark .art.c-饮品{background:linear-gradient(145deg,#1c344b,#122334);color:#7cc0ff}
+
+/* ---------- 购物车悬浮条 ---------- */
+.cart-bar{
+  position:absolute;left:12px;right:12px;bottom:62px;z-index:8;display:flex;align-items:center;gap:10px;
+  background:#231c15;color:#fff;border-radius:15px;padding:9px 10px 9px 14px;box-shadow:0 12px 28px rgba(20,12,5,.4);cursor:pointer;
+}
+html.theme-dark .cart-bar{background:#2c2118;border:1px solid #4a3826}
+.cart-bar .ci{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.13);display:grid;place-items:center;position:relative;flex:none}
+.cart-bar .ci svg{width:17px;height:17px}
+.cart-bar .ci em{position:absolute;top:-5px;right:-5px;background:var(--brand);color:#fff;font-style:normal;font-size:9px;font-weight:700;min-width:15px;height:15px;border-radius:999px;display:grid;place-items:center;padding:0 3px}
+.cart-bar .ct{flex:1;min-width:0;font-size:9.5px;color:rgba(255,255,255,.68);line-height:1.35}
+.cart-bar .ct small{display:block;font-size:8.5px;opacity:.65}
+.cart-bar .ct b{display:block;font-size:15px;color:#fff;font-family:ui-monospace,Menlo,Consolas,monospace;line-height:1.2}
+.cart-bar .go{border:0;background:linear-gradient(135deg,#f1c268,#d19a3d);color:#3a2405;font-weight:700;font-size:11.5px;padding:8px 15px;border-radius:10px;cursor:pointer;flex:none}
+.cart-bar .go.disabled{background:#5a4c3c;color:rgba(255,255,255,.5);pointer-events:none}
+
+/* ---------- 购物车页 ---------- */
+.citem{display:flex;gap:10px;padding:11px;border-radius:14px;background:var(--surface);border:1px solid var(--line);margin-bottom:8px}
+.citem .art{width:50px;height:50px;border-radius:12px}
+.citem .art svg{width:25px;height:25px}
+.citem .ci-main{flex:1;min-width:0}
+.citem .ci-name{font-size:12px;font-weight:600;line-height:1.4}
+.citem .ci-spec{font-size:9.5px;color:var(--text-3);margin-top:2px}
+.citem .ci-bot{display:flex;justify-content:space-between;align-items:center;margin-top:7px}
+.citem .ci-price{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--brand-2);font-size:13px}
+.sum-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.sum-card h4{margin:0 0 9px;font-size:12.5px;display:flex;align-items:center;gap:6px}
+.sum-card h4 svg{width:15px;height:15px;color:var(--brand)}
+.guest-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.guest-row b{font-size:12px;display:block}
+.guest-row span{font-size:9.5px;color:var(--text-3);display:block;margin-top:2px;line-height:1.5}
+.bottom-bar{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px 14px;background:var(--surface);border-top:1px solid var(--line)}
+.bb-tot{flex:1;min-width:0}
+.bb-tot small{display:block;font-size:9.5px;color:var(--text-3)}
+.bb-tot b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;color:var(--brand-2)}
+.bb-tot b:before{content:"¥";font-size:11px;margin-right:1px}
+
+/* ---------- 订单页 ---------- */
+.ocard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}
+.ocard.active{border-color:var(--brand-line);box-shadow:0 6px 18px rgba(200,55,45,.08)}
+.ocard .oh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ocard .oid{font-size:10px;color:var(--text-3);font-family:ui-monospace,Menlo,Consolas,monospace}
+.ocard .otable{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11px;color:var(--text-2);flex-wrap:wrap}
+.ocard .otable b{font-size:15px;color:var(--text);font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.5px}
+.oitems{margin-top:9px;border-top:1px dashed var(--line-2);padding-top:4px}
+.oitem{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.oitem:last-child{border-bottom:0}
+.oitem .oi-m{flex:1;min-width:0}
+.oitem .oi-n{font-weight:600;line-height:1.45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oitem .oi-s{font-size:9.5px;color:var(--text-3);margin-top:2px}
+.oitem .oi-p{font-family:ui-monospace,monospace;color:var(--text-2);font-size:11px;white-space:nowrap}
+.oitem .ret{border:0;background:none;color:var(--text-3);font-size:9.5px;cursor:pointer;padding:0;white-space:nowrap}
+.oitem.returned .oi-n,.oitem.returned .oi-p{text-decoration:line-through;color:var(--text-3)}
+.oitem.returned{opacity:.6}
+.bill-box{margin-top:9px;background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.bill-line{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--text-2);padding:3px 0}
+.bill-line b{font-family:ui-monospace,monospace;font-weight:500;color:var(--text)}
+.bill-line.total{border-top:1px dashed var(--line-2);margin-top:5px;padding-top:8px;color:var(--text)}
+.bill-line.total b{font-size:17px;font-weight:700;color:var(--brand-2)}
+.oacts{display:flex;gap:7px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}
+.oacts .btn{padding:6px 12px;font-size:11px;border-radius:9px}
+.wait-note{font-size:10px;color:var(--warn);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:9px;padding:7px 9px;margin-top:9px;line-height:1.6}
+.review-box{font-size:10.5px;color:var(--text-2);line-height:1.7;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);border-radius:10px;padding:8px 10px;margin-top:8px}
+.history-title{font-size:11px;color:var(--text-3);margin:16px 2px 8px;font-weight:600;letter-spacing:.3px;display:flex;align-items:center;gap:6px}
+.history-title:before{content:"";flex:1;height:1px;background:var(--line);order:-1}
+.history-title:after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* ---------- 我的 / 提示 ---------- */
+.store-card{border-radius:18px;padding:16px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#a9271e,#8a1d16 60%,#5c1410);margin:2px 0 11px;box-shadow:0 12px 26px rgba(160,40,30,.24)}
+.store-card:after{content:"";position:absolute;right:-30px;top:-36px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.08)}
+.store-card .sc-name{font-family:"Songti SC","STSong","SimSun",serif;font-size:18px;font-weight:700;letter-spacing:1px}
+.store-card .sc-sub{font-size:10px;opacity:.82;margin-top:5px;line-height:1.6}
+.store-card .sc-row{display:flex;gap:8px;margin-top:12px;position:relative;z-index:1}
+.store-card .sc-btn{flex:1;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;border-radius:10px;padding:7px 4px;font-size:10.5px;cursor:pointer;text-align:center}
+.menu-list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:10px}
+.menu-row{display:flex;align-items:center;gap:10px;padding:13px;font-size:12px;cursor:pointer;border-bottom:1px solid var(--line);color:var(--text)}
+.menu-row:last-child{border-bottom:0}
+.menu-row:hover{background:var(--surface-2)}
+.menu-row>svg{width:16px;height:16px;color:var(--brand);flex:none}
+.menu-row .arrow{margin-left:auto;color:var(--text-3);font-size:14px}
+.menu-row .extra{margin-left:auto;font-size:10px;color:var(--text-3)}
+.tip-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tip-list li{display:flex;gap:7px;font-size:11px;color:var(--text-2);line-height:1.6}
+.tip-list li svg{width:14px;height:14px;color:var(--green);flex:none;margin-top:1px}
+.foot-note{text-align:center;font-size:10px;color:var(--text-3);margin:16px 0 0}
+
+/* ---------- 弹窗内部组件 ---------- */
+.opt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.opt-btn{border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:9px 4px;font-size:12px;cursor:pointer;text-align:center;color:var(--text)}
+.opt-btn.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:600}
+.table-pick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-height:300px;overflow:auto;padding:2px}
+.tp{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:9px 4px;text-align:center;cursor:pointer}
+.tp b{display:block;font-size:12.5px;font-family:ui-monospace,monospace}
+.tp span{display:block;font-size:8.5px;color:var(--text-3);margin-top:2px}
+.tp small{display:block;font-size:8.5px;margin-top:3px;padding:1px 0;border-radius:4px}
+.tp.free small{color:var(--green);background:var(--green-soft)}
+.tp.busy small{color:var(--warn);background:var(--warn-soft)}
+.tp.wait small{color:var(--brand-2);background:var(--brand-soft)}
+.tp.cur{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.stars{display:inline-flex;gap:1px;color:var(--gold);font-size:12px;letter-spacing:1px}
+.stars .off{color:var(--line-2)}
+.star-pick{display:flex;gap:6px;justify-content:center;margin:6px 0 12px}
+.star-pick button{border:0;background:none;font-size:27px;color:var(--line-2);cursor:pointer;padding:0 2px;line-height:1}
+.star-pick button.on{color:var(--gold)}
+.device-hint{text-align:center;font-size:10.5px;color:var(--text-3);letter-spacing:.4px;margin-top:14px}
+
+@media (max-width:480px){
+  .phone{width:100%;max-width:368px;height:744px;border-radius:36px}
+  .phone-screen{border-radius:30px}
+}
