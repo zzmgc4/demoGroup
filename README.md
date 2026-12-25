@@ -4,8 +4,9 @@
 
 ## 入口
 
-- 根目录 `index.html`：演示库导航页（已上线 + 规划中项目）
+- 根目录 `index.html`：演示库导航页（6 个已上线项目 + 估价工具入口）
 - 访问路径：`/index.html`（导航页）→ `/项目目录/index.html`
+- 估价 / 报价页：`pricing/index.html`
 
 ## 项目目录
 
@@ -20,7 +21,27 @@
 
 > 5 个选品项目（02~06）已全部上线。
 
-新增项目：在仓库根目录新建独立文件夹，放入自包含的静态页面（`index.html` + 资源），并在根目录 `index.html` 与上表登记。
+新增项目：在仓库根目录新建独立文件夹，放入自包含的静态页面（`index.html` + 资源），并在根目录 `index.html` 与上表登记；同时按 `pricing/README.md` 在 `pricing/projects/` 新增报价 JSON 并重新生成报价数据。
+
+## 项目估价 / 对外报价（`pricing/`）
+
+所有已上线项目的页面功能均已 JSON 化，并按模块给出评估人天与参考价格：
+
+- `pricing/index.html`：**可视化估价页**，勾选任意模块实时算价（全选某个项目自动按整包 9 折），支持复制报价清单、打印 / 存为 PDF
+- `pricing/projects/*.json`：6 个项目共 81 个模块的功能、页面、人天与价格明细
+- `pricing/quotes.json` / `pricing/quotes.js`：合并后的报价数据（`quotes.js` 供估价页离线加载）
+- `pricing/报价总览.md`：可直接对外发送的完整报价单
+- `pricing/pricing-rules.json`：计价规则（¥1,000/人天、整包 9 折、模块级别、新增模块规范）
+- `pricing/quote.mjs`：估价脚本
+
+```bash
+node pricing/quote.mjs --write   # 计算并回写模块价格 / 合计，重新生成报价总览与估价页数据
+node pricing/quote.mjs --check   # 校验数据一致性
+```
+
+当前参考总价：81 个模块 / 145.5 人天 / 模块合计 ¥145,500 / 整包参考价 ¥131,200。
+
+**后续新增模块或项目的约定**：每个新模块都要落到对应 `pricing/projects/NN-*.json`（至少填写 `id / end / name / effortDays / pages / features`），执行 `node pricing/quote.mjs --write && node pricing/quote.mjs --check` 后，价格与估价页自动生效；详细流程见 `pricing/README.md`。
 
 ## 各项目文档
 
@@ -30,6 +51,7 @@
 - `beauty-salon/README.md`：悦颜美业门店预约与会员储值演示路径与文件说明
 - `restaurant-ordering/README.md`：灶上鲜扫码点餐与后厨系统演示路径与文件说明
 - `training-campus/README.md`：知芽成长中心教务管理系统演示路径与文件说明
+- `pricing/README.md`：项目估价 / 对外报价使用说明与新增模块落地流程
 - `designer-workbench/设计师工作台一期建设方案-需求文档.md`：设计师工作台需求整理
 - `designer-workbench/系统介绍文案.md`：设计师工作台介绍与卖点文案
 - `docs/2026-12-25-5个前端POC选品分析.md`：5 个 POC 选品分析与推荐排期

@@ -47,6 +47,8 @@ h1{font-size:34px;margin:0;letter-spacing:.5px;font-weight:800}
 .status-done{font-size:10px;color:#178a5a;background:#e5f6ee;border:1px solid #b9dfcd;padding:2px 8px;border-radius:999px}
 .status-soon{font-size:10px;color:#7d9186;background:#eef2ef;border:1px solid #d6dfd9;padding:2px 8px;border-radius:999px}
 .note{margin-top:32px;font-size:11px;color:#7d9186;line-height:1.8;border-top:1px dashed #cfdcd2;padding-top:16px}
+.quote-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:linear-gradient(135deg,#22b29b,#0f7d6c);color:#fff;font-size:12.5px;font-weight:600;padding:9px 17px;border-radius:10px;text-decoration:none;box-shadow:0 8px 20px rgba(22,156,136,.24);transition:.15s}
+.quote-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
 @media (max-width:760px){.grid{grid-template-columns:1fr}h1{font-size:26px}.wrap{padding-top:34px}}
 </style>
 </head>
@@ -56,6 +58,7 @@ h1{font-size:34px;margin:0;letter-spacing:.5px;font-weight:800}
   <h1>前端 POC 演示库</h1>
   <p class="sub">面向中小商家的业务系统原型集合。每个项目均为纯前端页面，打开即可点击体验完整主流程，支持浅色/深色主题与一键截图。</p>
   <div class="meta"><span><b>6</b> 个已上线 demo</span><span>全部上线 · 纯前端 · 本地数据 · 静态可部署</span></div>
+  <a class="quote-btn" href="pricing/index.html">打开项目估价 / 对外报价工具 →</a>
 
   <div class="sec-head">全部项目</div>
   <div class="grid">
@@ -97,7 +100,7 @@ h1{font-size:34px;margin:0;letter-spacing:.5px;font-weight:800}
     </a>
   </div>
 
-  <div class="note">提示：所有演示页均无后端服务，数据保存在浏览器内存中，刷新页面即可恢复初始数据；点击各演示页右上角「截图」可导出当前页面 PNG。</div>
+  <div class="note">提示：所有演示页均无后端服务，数据保存在浏览器内存中，刷新页面即可恢复初始数据；点击各演示页右上角「截图」可导出当前页面 PNG。<br>项目功能已全部 JSON 化（<code>pricing/</code>），每个模块附带评估价格；新增项目或模块后请按 <code>pricing/README.md</code> 维护并重新生成报价。</div>
 </div>
 </body>
 </html>
