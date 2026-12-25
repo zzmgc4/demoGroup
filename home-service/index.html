@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>百帮到家 · 家政 / 维修上门服务派单平台</title>
+<script>try{if(localStorage.getItem('bb-theme')==='dark'){document.documentElement.classList.add('theme-dark')}}catch(e){}</script>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">百</span>
+    <div>
+      <b>百帮到家</b>
+      <small>家政 / 维修上门服务派单平台 · 一期</small>
+    </div>
+  </div>
+  <nav class="topnav" id="topnav">
+    <button data-end="overview" class="on">方案总览</button>
+    <button data-end="user">用户端 H5</button>
+    <button data-end="worker">师傅端 H5</button>
+    <button data-end="admin">管理端 PC</button>
+  </nav>
+  <div class="topright">
+    <button class="tbtn" id="themeBtn" onclick="toggleTheme()" title="切换浅色 / 深色主题">深色</button>
+    <button class="tbtn" id="snapBtn" onclick="snapCurrent()" title="将当前页面导出为 PNG 图片">截图</button>
+    <button class="tbtn" onclick="location.reload()" title="恢复初始数据">重置</button>
+    <span class="env-dot"></span>
+    <span class="env-ver">v1.0.0</span>
+  </div>
+</header>
+
+<main>
+  <section id="page-overview" class="page active"></section>
+  <section id="page-user" class="page"></section>
+  <section id="page-worker" class="page"></section>
+  <section id="page-admin" class="page"></section>
+</main>
+
+<div id="toast" class="toast"></div>
+<div id="modal" class="modal" onclick="onMask(event)"><div class="modal-box" id="modalBox"></div></div>
+
+<div id="snap" class="snap-modal" onclick="onMask(event)">
+  <div class="snap-box">
+    <div class="snap-head">
+      <b>页面截图</b>
+      <span id="snapMeta"></span>
+      <button onclick="closeSnap()" title="关闭">✕</button>
+    </div>
+    <div class="snap-body"><img id="snapImg" alt="页面截图"></div>
+    <div class="snap-foot">
+      <button class="btn" onclick="copySnap()">复制图片</button>
+      <button class="btn primary" onclick="downloadSnap()">下载 PNG</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="user.js"></script>
+<script src="worker.js"></script>
+<script src="admin.js"></script>
+<script src="vendor/html-to-image.js"></script>
+<script src="screenshot.js"></script>
+<script src="theme.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const end = q.get('end') || 'overview';
+  if (end === 'user' && q.get('view')) {
+    UI.user.view = q.get('view');
+    if (['home', 'services', 'orders', 'me'].includes(q.get('view'))) UI.user.tab = q.get('view');
+  }
+  if (end === 'worker' && q.get('view')) {
+    UI.worker.view = q.get('view');
+    if (['hall', 'tasks', 'income', 'me'].includes(q.get('view'))) UI.worker.tab = q.get('view');
+  }
+  if (end === 'admin' && q.get('menu')) UI.admin.menu = q.get('menu');
+  if (q.get('id')) { UI.user.serviceId = q.get('id'); UI.user.orderId = q.get('id'); UI.worker.taskId = q.get('id'); }
+  goEnd(end);
+  $$('#topnav button').forEach(b => b.addEventListener('click', () => goEnd(b.dataset.end)));
+</script>
+</body>
+</html>
