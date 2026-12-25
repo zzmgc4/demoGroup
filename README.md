@@ -16,7 +16,9 @@
 | `home-service/` | 百帮到家 · 家政 / 维修上门服务派单平台 | 用户端 H5 + 师傅端 H5 + 管理端 PC | 已上线 |
 | `beauty-salon/` | 悦颜美业 · 门店预约与会员储值 | 用户端 H5 + 门店工作台 PC | 已上线 |
 | `restaurant-ordering/` | 灶上鲜 · 扫码点餐与后厨系统 | 顾客点餐 H5 + 后厨 KDS + 商家后台 PC | 已上线 |
-| 规划中 | 教培机构教务系统 | 学员/家长 H5 + 教师 H5 + 教务 PC | 规划中 |
+| `training-campus/` | 知芽成长中心 · 素质教育教务管理系统 | 家长端 H5 + 教师端 H5 + 教务工作台 PC | 已上线 |
+
+> 5 个选品项目（02~06）已全部上线。
 
 新增项目：在仓库根目录新建独立文件夹，放入自包含的静态页面（`index.html` + 资源），并在根目录 `index.html` 与上表登记。
 
@@ -27,6 +29,7 @@
 - `home-service/README.md`：百帮到家上门服务派单平台演示路径与文件说明
 - `beauty-salon/README.md`：悦颜美业门店预约与会员储值演示路径与文件说明
 - `restaurant-ordering/README.md`：灶上鲜扫码点餐与后厨系统演示路径与文件说明
+- `training-campus/README.md`：知芽成长中心教务管理系统演示路径与文件说明
 - `designer-workbench/设计师工作台一期建设方案-需求文档.md`：设计师工作台需求整理
 - `designer-workbench/系统介绍文案.md`：设计师工作台介绍与卖点文案
 - `docs/2026-12-25-5个前端POC选品分析.md`：5 个 POC 选品分析与推荐排期
